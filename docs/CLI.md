@@ -1,11 +1,13 @@
----
-File: docs/CLI.md
-Description: Referencia completa de CLI: setup, comandos, flujo típico, errores, desarrollo avanzado y troubleshooting.
-Date: Mayo 2026
-Autor: Carlos Dagorret - MT³
----
-
 # LUCY 2.0 - CLI Commands
+
+| Campo | Valor |
+|-------|-------|
+| **File** | `docs/CLI.md` |
+| **Description** | Referencia completa de comandos CLI para LUCY 2.0 |
+| **Date** | Mayo 2026 |
+| **Autor** | Carlos Dagorret - MT³ |
+
+---
 
 ## Introducción
 
@@ -76,9 +78,7 @@ Options:
   --help  Show this message and exit.
 
 Commands:
-  accounts  Run user-account commands.
   actions  Run action-oriented commands.
-  batch    Run batch provisioning commands.
   health   Run health-check commands.
   person   Run person-oriented commands.
 ```
@@ -87,9 +87,7 @@ Ver subcomandos:
 
 ```bash
 python src/cli/main.py person --help
-python src/cli/main.py accounts --help
 python src/cli/main.py actions --help
-python src/cli/main.py batch --help
 python src/cli/main.py health --help
 ```
 
@@ -164,55 +162,6 @@ Fuente de datos:
 
 ```text
 DataSource.CLI
-```
-
----
-
-### `person list`
-
-Lista personas existentes con filtros opcionales.
-
-Sintaxis:
-
-```bash
-python src/cli/main.py person list [--type <type>] [--status <status>] [--limit <n>]
-```
-
-Parámetros:
-
-| Parámetro | Requerido | Valores | Descripción |
-|-----------|-----------|---------|-------------|
-| `--type` | No | `student`, `postgraduate`, `civilian` | Filtra por tipo de persona. |
-| `--status` | No | `active`, `suspended`, `deleted` | Filtra por estado. |
-| `--limit` | No | Número entero | Máximo de filas. Default: `50`. |
-
-Ejemplo:
-
-```bash
-python src/cli/main.py person list --type student --limit 20
-```
-
----
-
-### `person show`
-
-Muestra una persona por UUID o DNI.
-
-Sintaxis:
-
-```bash
-python src/cli/main.py person show --person-id <person_id>
-python src/cli/main.py person show --dni <dni>
-```
-
-Validación:
-
-- Debe indicarse exactamente uno de `--person-id` o `--dni`.
-
-Ejemplo:
-
-```bash
-python src/cli/main.py person show --dni 12345678
 ```
 
 ---
@@ -329,66 +278,6 @@ Nota: ejemplos históricos del proyecto usan IDs como `a12345678`. La implementa
 
 ---
 
-### `accounts list`
-
-Lista cuentas externas persistidas en `UserAccount`.
-
-Sintaxis:
-
-```bash
-python src/cli/main.py accounts list [--person-id <person_id>] [--service <service>] [--limit <n>]
-```
-
-Parámetros:
-
-| Parámetro | Requerido | Valores | Descripción |
-|-----------|-----------|---------|-------------|
-| `--person-id` | No | UUID | Filtra por persona. |
-| `--service` | No | `teams`, `moodle`, `evelia` | Filtra por servicio. |
-| `--limit` | No | Número entero | Máximo de filas. Default: `50`. |
-
-Ejemplo:
-
-```bash
-python src/cli/main.py accounts list --service teams
-```
-
----
-
-### `batch provision_csv`
-
-Procesa un CSV de aspirantes y crea personas/cuentas en lote.
-
-Sintaxis:
-
-```bash
-python src/cli/main.py batch provision_csv --file aspirantes.csv
-```
-
-Formato requerido:
-
-```csv
-dni,nombre,email,type
-12345678,Juan García,juan@unrc.edu.ar,student
-```
-
-Opciones:
-
-| Parámetro | Default | Descripción |
-|-----------|---------|-------------|
-| `--file` | Requerido | Ruta del CSV. |
-| `--teams / --skip-teams` | `--teams` | Crear u omitir cuenta Teams. |
-| `--moodle / --skip-moodle` | `--moodle` | Crear u omitir cuenta Moodle. |
-| `--continue-on-error / --stop-on-error` | `--continue-on-error` | Continuar u abortar ante errores por fila. |
-
-Ejemplo:
-
-```bash
-python src/cli/main.py batch provision_csv --file aspirantes.csv --continue-on-error
-```
-
----
-
 ### `health status`
 
 Verifica la salud básica del sistema desde la CLI.
@@ -476,13 +365,6 @@ Salida:
 ```
 
 Resultado: la persona queda registrada en `Person` y tiene cuentas asociadas en `UserAccount` para Teams y Moodle.
-
-Verificar:
-
-```bash
-python src/cli/main.py person show --dni 12345678
-python src/cli/main.py accounts list --person-id 550e8400-e29b-41d4-a716-446655440000
-```
 
 ---
 

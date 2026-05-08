@@ -1,4 +1,3 @@
-
 # LUCY 2.0 - Sistema de Orquestación de Identidades Universitarias
 
 Sistema híbrido Django + Clean Architecture para gestionar identidades en Microsoft Teams, Moodle y otros servicios.
