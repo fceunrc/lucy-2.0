@@ -17,9 +17,9 @@ def root_view(request):
             "status": "running",
             "endpoints": {
                 "admin": "/admin/",
+                "dashboard": "/dashboard/",
                 "persons": "/api/v1/persons/",
                 "accounts": "/api/v1/accounts/",
-                "health": "/api/v1/health/",
             },
         }
     )
@@ -28,6 +28,7 @@ def root_view(request):
 urlpatterns = [
     path("", root_view, name="root"),
     path("admin/", admin.site.urls),
+    path("dashboard/", include("apps.dashboard.urls")),
     path("api/v1/persons/", include("apps.persons.urls")),
     path("api/v1/accounts/", include("apps.user_accounts.urls")),
 ]

@@ -52,7 +52,10 @@ INSTALLED_APPS = [
     "corsheaders",
     "apps.persons",
     "apps.user_accounts",
+    "apps.audit",
+    "apps.monitoring",
     "apps.tasks",
+    "apps.dashboard",
 ]
 
 
@@ -111,6 +114,10 @@ STATIC_ROOT = BASE_DIR / "static"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 CORS_ALLOW_ALL_ORIGINS = DEBUG
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
 
 CELERY_BROKER_URL = env("CELERY_BROKER_URL")
 CELERY_RESULT_BACKEND = env("CELERY_RESULT_BACKEND")
