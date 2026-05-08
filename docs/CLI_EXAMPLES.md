@@ -1,9 +1,3 @@
----
-File: docs/CLI_EXAMPLES.md
-Description: Ejemplos prácticos copy-paste para CLI: flujo completo, errores, carga local, caso 1500 aspirantes y checklist operativo.
-Date: Mayo 2026
-Autor: Carlos Dagorret - MT³
----
 
 # LUCY 2.0 - CLI Examples
 
