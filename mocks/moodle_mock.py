@@ -1,21 +1,76 @@
-"""Mock Moodle service for tests and local development."""
+"""Simulates Moodle REST API (wsfunction-based endpoints)."""
 
 import uuid
 
-from src.domain.enums import ServiceType
-from src.domain.person import Person
-from src.domain.user_account import UserAccount
+from mocks.base_mock import BaseResponse
+from mocks.fixtures import VALID_TOKENS, _storage
+
+_INVALID_TOKEN_BODY = {
+    "exception": "moodle_exception",
+    "errorcode": "invalidtoken",
+    "message": "Invalid token - token not found",
+}
 
 
 class MoodleMock:
-    """Deterministic Moodle mock implementation."""
+    """In-memory simulation of the Moodle webservice REST API."""
 
-    def create_user(self, person: Person) -> UserAccount:
-        """Return a mock Moodle account for a person."""
-        person.validate()
-        return UserAccount(
-            id=str(uuid.uuid4()),
-            person_id=person.id,
-            service=ServiceType.MOODLE,
-            account_id=f"{person.dni}-{ServiceType.MOODLE.value}",
-        )
+    def _check_token(self, token: str) -> BaseResponse | None:
+        """Return an error response if the token is invalid, else None."""
+        if token != VALID_TOKENS["moodle"]:
+            return BaseResponse(200, _INVALID_TOKEN_BODY)
+        return None
+
+    def create_users(self, users: list[dict], token: str) -> BaseResponse:
+        """POST wsfunction=core_user_create_users — creates users; error if username exists."""
+        if err := self._check_token(token):
+            return err
+        result = []
+        for user in users:
+            username = user.get("username", "")
+            if username in _storage["moodle_by_username"]:
+                return BaseResponse(
+                    200,
+                    {
+                        "exception": "invalid_parameter_exception",
+                        "errorcode": "invalidparameter",
+                        "message": f"Username already exists: {username}",
+                    },
+                )
+            raw_id = str(uuid.uuid4()).replace("-", "")[:8]
+            numeric_id = int(raw_id, 16) % 100_000 + 1
+            user_record = {
+                "id": raw_id,
+                "username": username,
+                "firstname": user.get("firstname", ""),
+                "lastname": user.get("lastname", ""),
+                "email": user.get("email", ""),
+                "auth": user.get("auth", "manual"),
+                "confirmed": 1,
+                "suspended": 0,
+                "enrolledcourses": [],
+            }
+            _storage["moodle_users"][raw_id] = user_record
+            _storage["moodle_by_username"][username] = raw_id
+            result.append({"id": numeric_id, "username": username})
+        return BaseResponse(200, result)
+
+    def enrol_users(self, enrollments: list[dict], token: str) -> BaseResponse:
+        """POST wsfunction=core_enrol_enrol_users — records enrollments; returns null on success."""
+        if err := self._check_token(token):
+            return err
+        _storage["moodle_enrollments"].extend(enrollments)
+        return BaseResponse(200, None)
+
+    def get_users_by_field(
+        self, field: str, values: list[str], token: str
+    ) -> BaseResponse:
+        """GET wsfunction=core_user_get_users_by_field — returns users matching field/values."""
+        if err := self._check_token(token):
+            return err
+        matched = [
+            u
+            for u in _storage["moodle_users"].values()
+            if str(u.get(field, "")) in values
+        ]
+        return BaseResponse(200, matched)
