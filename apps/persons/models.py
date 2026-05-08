@@ -22,7 +22,9 @@ class Person(models.Model):
     email_personal = models.EmailField()
     person_type = models.CharField(
         max_length=32,
-        choices=[(person_type.value, person_type.name) for person_type in PersonType],
+        choices=[
+            (person_type.value, person_type.name) for person_type in PersonType
+        ],
     )
     status = models.CharField(
         max_length=32,
@@ -43,7 +45,9 @@ class Person(models.Model):
         unique_together = [("dni",)]
         indexes = [
             models.Index(fields=["dni"], name="person_dni_idx"),
-            models.Index(fields=["person_type", "status"], name="person_type_status_idx"),
+            models.Index(
+                fields=["person_type", "status"], name="person_type_status_idx"
+            ),
             models.Index(fields=["created_at"], name="person_created_at_idx"),
         ]
         ordering = ["nombre"]

@@ -9,7 +9,9 @@ from src.domain.enums import CircuitState, ServiceType
 class ServiceMetricSerializer(serializers.ModelSerializer):
     """Serialize service metric rows."""
 
-    service = serializers.ChoiceField(choices=[(service.value, service.name) for service in ServiceType])
+    service = serializers.ChoiceField(
+        choices=[(service.value, service.name) for service in ServiceType]
+    )
 
     class Meta:
         """Serializer metadata for service metrics."""
@@ -30,8 +32,12 @@ class ServiceMetricSerializer(serializers.ModelSerializer):
 class CircuitBreakerStatusSerializer(serializers.ModelSerializer):
     """Serialize circuit breaker status rows."""
 
-    service = serializers.ChoiceField(choices=[(service.value, service.name) for service in ServiceType])
-    state = serializers.ChoiceField(choices=[(state.value, state.name) for state in CircuitState])
+    service = serializers.ChoiceField(
+        choices=[(service.value, service.name) for service in ServiceType]
+    )
+    state = serializers.ChoiceField(
+        choices=[(state.value, state.name) for state in CircuitState]
+    )
 
     class Meta:
         """Serializer metadata for circuit breaker states."""

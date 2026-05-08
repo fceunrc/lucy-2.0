@@ -28,7 +28,11 @@ class Person:
 
     def validate(self) -> None:
         """Validate the person domain invariants."""
-        if not self.dni or not self.dni.isdigit() or not 7 <= len(self.dni) <= 9:
+        if (
+            not self.dni
+            or not self.dni.isdigit()
+            or not 7 <= len(self.dni) <= 9
+        ):
             raise InvalidDNI("DNI must contain 7 to 9 digits")
         if not self.email_personal or "@" not in self.email_personal:
             raise InvalidEmail("Personal email must be valid")

@@ -10,10 +10,16 @@ from datetime import datetime, timedelta
 from typing import ParamSpec, TypeVar
 
 from src.domain.enums import CircuitState
-from src.domain.exceptions import CircuitBreakerOpen
+from src.domain.exceptions import CircuitBreakerOpen, ServiceNotAvailable
 
 P = ParamSpec("P")
 R = TypeVar("R")
+PLACEHOLDER_VALUES = {
+    "your-token",
+    "your-token-here",
+    "https://your-moodle",
+    "https://your-moodle.edu.ar",
+}
 
 
 class BaseService:
@@ -35,12 +41,15 @@ class BaseService:
         self.failure_count = 0
         self.last_failure_time: datetime | None = None
 
-    def call(self, func: Callable[P, R], *args: P.args, **kwargs: P.kwargs) -> R:
+    def call(
+        self, func: Callable[P, R], *args: P.args, **kwargs: P.kwargs
+    ) -> R:
         """Execute a service call through a CLOSED, OPEN, HALF_OPEN circuit."""
         if self.circuit_state == CircuitState.OPEN:
             can_retry = (
                 self.last_failure_time is not None
-                and datetime.now() - self.last_failure_time > timedelta(seconds=self.reset_timeout)
+                and datetime.now() - self.last_failure_time
+                > timedelta(seconds=self.reset_timeout)
             )
             if can_retry:
                 self.circuit_state = CircuitState.HALF_OPEN
@@ -59,3 +68,17 @@ class BaseService:
             if self.failure_count >= self.failure_threshold:
                 self.circuit_state = CircuitState.OPEN
             raise
+
+    def require_config(self, key: str, value: str | None) -> str:
+        """Return a non-placeholder config value or raise a service error."""
+        normalized = (value or "").strip()
+        if not normalized or normalized in PLACEHOLDER_VALUES:
+            raise ServiceNotAvailable(f"{key} not configured in .env")
+        return normalized
+
+    def require_url(self, key: str, value: str | None) -> str:
+        """Return a valid HTTP URL config value or raise a service error."""
+        normalized = self.require_config(key, value)
+        if not normalized.startswith(("http://", "https://")):
+            raise ServiceNotAvailable(f"{key} must be a valid URL")
+        return normalized

@@ -8,7 +8,12 @@ Autor: Carlos Dagorret - MT³
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 
-from src.domain.enums import ActionStatus, ActionType, SagaStatus, validate_action
+from src.domain.enums import (
+    ActionStatus,
+    ActionType,
+    SagaStatus,
+    validate_action,
+)
 
 
 @dataclass
@@ -38,7 +43,9 @@ class SagaStateData:
         """Add an action to the saga when it is not already present."""
         normalized_action = validate_action(action_type)
         if normalized_action not in self.actions:
-            self.actions[normalized_action] = ActionState(action_type=normalized_action)
+            self.actions[normalized_action] = ActionState(
+                action_type=normalized_action
+            )
         return self.actions[normalized_action]
 
     def mark_action_success(
@@ -51,17 +58,25 @@ class SagaStateData:
         action.status = ActionStatus.SUCCESS
         action.result = result
         action.error = None
-        if self.actions and all(item.status is ActionStatus.SUCCESS for item in self.actions.values()):
+        if self.actions and all(
+            item.status is ActionStatus.SUCCESS
+            for item in self.actions.values()
+        ):
             self.saga_state = SagaStatus.COMPLETED
         else:
             self.saga_state = SagaStatus.RUNNING
 
-    def mark_action_failed(self, action_type: ActionType | str, error: str) -> None:
+    def mark_action_failed(
+        self, action_type: ActionType | str, error: str
+    ) -> None:
         """Mark an action as failed and update the saga outcome."""
         action = self.add_action(action_type)
         action.status = ActionStatus.FAILED
         action.error = error
-        if any(item.status is ActionStatus.SUCCESS for item in self.actions.values()):
+        if any(
+            item.status is ActionStatus.SUCCESS
+            for item in self.actions.values()
+        ):
             self.saga_state = SagaStatus.PARTIALLY_COMPLETED
         else:
             self.saga_state = SagaStatus.FAILED
@@ -75,7 +90,13 @@ class SagaStateData:
         ]
 
     def should_compensate(self) -> bool:
-        """Return whether completed actions need compensation after a failure."""
-        has_success = any(action.status is ActionStatus.SUCCESS for action in self.actions.values())
-        has_failure = any(action.status is ActionStatus.FAILED for action in self.actions.values())
+        """Return whether completed actions need compensation."""
+        has_success = any(
+            action.status is ActionStatus.SUCCESS
+            for action in self.actions.values()
+        )
+        has_failure = any(
+            action.status is ActionStatus.FAILED
+            for action in self.actions.values()
+        )
         return has_success and has_failure

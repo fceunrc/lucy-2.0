@@ -14,12 +14,23 @@ from src.domain.enums import ServiceType, UserAccountStatus
 class UserAccountSerializer(serializers.ModelSerializer):
     """Serialize user-account records."""
 
-    service = serializers.ChoiceField(choices=[(service.value, service.name) for service in ServiceType])
-    status = serializers.ChoiceField(choices=[(status.value, status.name) for status in UserAccountStatus])
+    service = serializers.ChoiceField(
+        choices=[(service.value, service.name) for service in ServiceType]
+    )
+    status = serializers.ChoiceField(
+        choices=[(status.value, status.name) for status in UserAccountStatus]
+    )
 
     class Meta:
         """Serializer metadata for user accounts."""
 
         model = UserAccount
-        fields = ["id", "person", "service", "account_id", "status", "created_at"]
+        fields = [
+            "id",
+            "person",
+            "service",
+            "account_id",
+            "status",
+            "created_at",
+        ]
         read_only_fields = ["id", "person", "created_at"]

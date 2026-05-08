@@ -25,7 +25,9 @@ class ServiceMetric(models.Model):
         """Model metadata for service metrics."""
 
         indexes = [
-            models.Index(fields=["service", "timestamp"], name="metric_service_ts_idx"),
+            models.Index(
+                fields=["service", "timestamp"], name="metric_service_ts_idx"
+            ),
             models.Index(fields=["status"], name="metric_status_idx"),
         ]
         ordering = ["-timestamp"]

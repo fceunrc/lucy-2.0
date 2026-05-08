@@ -49,5 +49,7 @@ class CreateUser:
         person.validate()
         service = self.services.get(service_type)
         if service is None:
-            raise ServiceNotAvailable(f"Service not configured: {service_type.value}")
+            raise ServiceNotAvailable(
+                f"Service not configured: {service_type.value}"
+            )
         return service.create_user(person)

@@ -11,16 +11,18 @@ from django.urls import include, path
 
 
 def root_view(request):
-    return JsonResponse({
-        "name": "LUCY 2.0",
-        "status": "running",
-        "endpoints": {
-            "admin": "/admin/",
-            "persons": "/api/v1/persons/",
-            "accounts": "/api/v1/accounts/",
-            "health": "/api/v1/health/",
-        },
-    })
+    return JsonResponse(
+        {
+            "name": "LUCY 2.0",
+            "status": "running",
+            "endpoints": {
+                "admin": "/admin/",
+                "persons": "/api/v1/persons/",
+                "accounts": "/api/v1/accounts/",
+                "health": "/api/v1/health/",
+            },
+        }
+    )
 
 
 urlpatterns = [

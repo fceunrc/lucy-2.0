@@ -18,7 +18,9 @@ class EveliaService(BaseService):
 
     def __init__(self, request_timeout: int = 5) -> None:
         """Initialize the Evelia service client."""
-        super().__init__(name=ServiceType.EVELIA.value, request_timeout=request_timeout)
+        super().__init__(
+            name=ServiceType.EVELIA.value, request_timeout=request_timeout
+        )
 
     def create_user(self, person: Person) -> UserAccount:
         """Create an Evelia account for a person."""

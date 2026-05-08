@@ -55,7 +55,8 @@ class Migration(migrations.Migration):
                 (
                     "person",
                     models.ForeignKey(
-                        on_delete=django.db.models.deletion.CASCADE, to="persons.person"
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="persons.person",
                     ),
                 ),
             ],
@@ -63,7 +64,8 @@ class Migration(migrations.Migration):
                 "ordering": ["person", "service"],
                 "indexes": [
                     models.Index(
-                        fields=["person", "service"], name="account_person_service_idx"
+                        fields=["person", "service"],
+                        name="account_person_service_idx",
                     ),
                     models.Index(fields=["status"], name="account_status_idx"),
                 ],

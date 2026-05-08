@@ -38,11 +38,19 @@ def lucy() -> None:
 
 def _register_commands() -> None:
     """Attach all top-level command groups to the Lucy CLI."""
+    from src.cli.commands.accounts import accounts_group
     from src.cli.commands.actions import actions_group
+    from src.cli.commands.batch import batch_group
     from src.cli.commands.health import health_group
     from src.cli.commands.person import person_group
 
-    for command in (person_group, actions_group, health_group):
+    for command in (
+        person_group,
+        accounts_group,
+        actions_group,
+        batch_group,
+        health_group,
+    ):
         if command.name not in lucy.commands:
             lucy.add_command(command)
 

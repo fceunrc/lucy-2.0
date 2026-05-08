@@ -37,7 +37,9 @@ class UserAccount(models.Model):
 
         unique_together = [("person", "service")]
         indexes = [
-            models.Index(fields=["person", "service"], name="account_person_service_idx"),
+            models.Index(
+                fields=["person", "service"], name="account_person_service_idx"
+            ),
             models.Index(fields=["status"], name="account_status_idx"),
         ]
         ordering = ["person", "service"]

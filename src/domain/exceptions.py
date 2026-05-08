@@ -15,7 +15,7 @@ class InvalidDNI(DomainError):
 
 
 class InvalidEmail(DomainError):
-    """Raised when an email address does not satisfy domain validation rules."""
+    """Raised when an email address is invalid."""
 
 
 class PersonNotFound(DomainError):

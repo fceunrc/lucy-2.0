@@ -16,11 +16,23 @@ from src.services.base import BaseService
 class MoodleService(BaseService):
     """Service facade for Moodle account provisioning."""
 
-    def __init__(self, moodle_url: str, token: str, request_timeout: int = 5) -> None:
+    def __init__(
+        self,
+        moodle_url: str,
+        token: str,
+        request_timeout: int = 5,
+    ) -> None:
         """Initialize the Moodle service client."""
-        super().__init__(name=ServiceType.MOODLE.value, request_timeout=request_timeout)
-        self.moodle_url = moodle_url
-        self.token = token
+        super().__init__(
+            name=ServiceType.MOODLE.value,
+            request_timeout=request_timeout,
+        )
+        self.moodle_url = self.require_url("MOODLE_URL", moodle_url)
+        self.token = self.require_config("MOODLE_TOKEN", token)
+
+    def create_account(self, person: Person) -> UserAccount:
+        """Create a Moodle account for a person."""
+        return self.create_user(person)
 
     def create_user(self, person: Person) -> UserAccount:
         """Create a Moodle account for a person."""

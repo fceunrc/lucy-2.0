@@ -12,7 +12,9 @@ class AuditLog(models.Model):
     """Immutable audit event for important Lucy actions."""
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    person = models.ForeignKey(Person, null=True, blank=True, on_delete=models.SET_NULL)
+    person = models.ForeignKey(
+        Person, null=True, blank=True, on_delete=models.SET_NULL
+    )
     action = models.CharField(
         max_length=64,
         choices=[(action.value, action.name) for action in AuditActionType],
@@ -30,7 +32,9 @@ class AuditLog(models.Model):
         """Model metadata for audit logs."""
 
         indexes = [
-            models.Index(fields=["action", "status"], name="audit_action_status_idx"),
+            models.Index(
+                fields=["action", "status"], name="audit_action_status_idx"
+            ),
             models.Index(fields=["created_at"], name="audit_created_at_idx"),
         ]
         ordering = ["-created_at"]

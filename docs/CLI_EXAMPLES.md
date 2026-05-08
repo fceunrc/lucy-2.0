@@ -7,15 +7,6 @@ Autor: Carlos Dagorret - MT³
 
 # LUCY 2.0 - CLI Examples
 
-| Campo | Valor |
-|-------|-------|
-| **File** | `docs/CLI_EXAMPLES.md` |
-| **Description** | Ejemplos prácticos y scripts copy-paste para la CLI de LUCY 2.0 |
-| **Date** | Mayo 2026 |
-| **Autor** | Carlos Dagorret - MT³ |
-
----
-
 ## Antes de Empezar
 
 Ejecutá estos comandos desde la raíz del proyecto:
@@ -112,7 +103,31 @@ python manage.py shell -c "from apps.persons.models import Person; print(list(Pe
 
 ---
 
-## Caso 3: Flujo Completo Copy-Paste
+## Caso 3: Listar y Consultar desde CLI
+
+Listar personas:
+
+```bash
+python src/cli/main.py person list --limit 10
+python src/cli/main.py person list --type student --status active
+```
+
+Consultar por DNI:
+
+```bash
+python src/cli/main.py person show --dni 12345678
+```
+
+Consultar cuentas:
+
+```bash
+python src/cli/main.py accounts list --service teams
+python src/cli/main.py accounts list --person-id 550e8400-e29b-41d4-a716-446655440000
+```
+
+---
+
+## Caso 4: Flujo Completo Copy-Paste
 
 Este script crea una persona, recupera su ID desde la base de datos y crea cuentas en Teams y Moodle.
 
@@ -149,7 +164,7 @@ Salida esperada:
 
 ---
 
-## Caso 4: Health Check Operativo
+## Caso 5: Health Check Operativo
 
 ```bash
 python src/cli/main.py health status
@@ -184,7 +199,7 @@ python src/cli/main.py health status
 
 ---
 
-## Caso 5: Errores Frecuentes
+## Caso 6: Errores Frecuentes
 
 DNI duplicado:
 
@@ -249,7 +264,7 @@ Error: Person no existe: 550e8400-e29b-41d4-a716-446655440000
 
 ---
 
-## Caso 6: Carga Local de 10 Aspirantes
+## Caso 7: Carga Local de 10 Aspirantes
 
 Este ejemplo usa la CLI en un loop y sirve para probar el flujo antes de correr cargas grandes.
 
@@ -296,7 +311,7 @@ python manage.py shell -c "from apps.persons.models import Person; Person.object
 
 ---
 
-## Caso 7: 1500 Aspirantes
+## Caso 8: 1500 Aspirantes
 
 Para 1500 aspirantes, no conviene pegar 1500 comandos manualmente. Usá un CSV y un script controlado.
 
@@ -381,7 +396,40 @@ Para cargas reales de 1500 aspirantes, preferí Celery o un comando batch dedica
 
 ---
 
-## Caso 8: CSV con Menos Overhead
+## Caso 9: CSV con Comando Batch
+
+Crear `aspirantes.csv`:
+
+```csv
+dni,nombre,email,type
+72000001,Aspirante Batch 1,batch1@unrc.edu.ar,student
+72000002,Aspirante Batch 2,batch2@unrc.edu.ar,student
+```
+
+Procesar todo:
+
+```bash
+python src/cli/main.py batch provision_csv --file aspirantes.csv
+```
+
+Procesar solo personas y Moodle:
+
+```bash
+python src/cli/main.py batch provision_csv --file aspirantes.csv --skip-teams
+```
+
+Procesar solo personas:
+
+```bash
+python src/cli/main.py batch provision_csv \
+  --file aspirantes.csv \
+  --skip-teams \
+  --skip-moodle
+```
+
+---
+
+## Caso 10: CSV con Menos Overhead
 
 Este script evita llamar `manage.py shell` por cada fila para recuperar IDs. Usa un bloque Python para leer personas creadas y luego llama la CLI para acciones.
 
@@ -412,7 +460,7 @@ done < person_ids.txt
 
 ---
 
-## Caso 9: Validar Estado de una Persona
+## Caso 11: Validar Estado de una Persona
 
 Consultar persona por DNI:
 
@@ -434,7 +482,7 @@ Salida esperada:
 
 ---
 
-## Caso 10: Reset Local Completo
+## Caso 12: Reset Local Completo
 
 Usar solamente en entorno local.
 

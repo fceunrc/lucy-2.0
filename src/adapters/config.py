@@ -21,7 +21,9 @@ def load_config(values: Optional[Mapping[str, str]] = None) -> AppConfig:
     """Load Lucy configuration from a mapping or process environment."""
     source = values if values is not None else os.environ
     return AppConfig(
-        teams_graph_api_url=source.get("TEAMS_GRAPH_API_URL", "https://graph.microsoft.com/v1.0"),
+        teams_graph_api_url=source.get(
+            "TEAMS_GRAPH_API_URL", "https://graph.microsoft.com/v1.0"
+        ),
         teams_token=source.get("TEAMS_TOKEN", ""),
         moodle_url=source.get("MOODLE_URL", ""),
         moodle_token=source.get("MOODLE_TOKEN", ""),

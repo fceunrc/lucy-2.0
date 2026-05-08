@@ -16,11 +16,26 @@ from src.services.base import BaseService
 class TeamsService(BaseService):
     """Service facade for Microsoft Teams account provisioning."""
 
-    def __init__(self, graph_api_url: str, token: str, request_timeout: int = 5) -> None:
+    def __init__(
+        self,
+        graph_api_url: str,
+        token: str,
+        request_timeout: int = 5,
+    ) -> None:
         """Initialize the Teams service client."""
-        super().__init__(name=ServiceType.TEAMS.value, request_timeout=request_timeout)
-        self.graph_api_url = graph_api_url
-        self.token = token
+        super().__init__(
+            name=ServiceType.TEAMS.value,
+            request_timeout=request_timeout,
+        )
+        self.graph_api_url = self.require_url(
+            "TEAMS_GRAPH_API_URL",
+            graph_api_url,
+        )
+        self.token = self.require_config("TEAMS_TOKEN", token)
+
+    def create_account(self, person: Person) -> UserAccount:
+        """Create a Microsoft Teams account for a person."""
+        return self.create_user(person)
 
     def create_user(self, person: Person) -> UserAccount:
         """Create a Microsoft Teams account for a person."""

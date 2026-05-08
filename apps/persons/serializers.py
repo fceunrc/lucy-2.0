@@ -14,7 +14,11 @@ from src.domain.enums import PersonType
 class PersonSerializer(serializers.ModelSerializer):
     """Serialize person records."""
 
-    person_type = serializers.ChoiceField(choices=[(person_type.value, person_type.name) for person_type in PersonType])
+    person_type = serializers.ChoiceField(
+        choices=[
+            (person_type.value, person_type.name) for person_type in PersonType
+        ]
+    )
     status = serializers.CharField(read_only=True)
 
     class Meta:

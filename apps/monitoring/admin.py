@@ -9,7 +9,13 @@ from apps.monitoring.models import CircuitBreakerStatus, ServiceMetric
 class ServiceMetricAdmin(admin.ModelAdmin):
     """Admin registration for service metrics."""
 
-    list_display = ["service", "action", "status", "response_time_ms", "timestamp"]
+    list_display = [
+        "service",
+        "action",
+        "status",
+        "response_time_ms",
+        "timestamp",
+    ]
     list_filter = ["service", "status", "timestamp"]
     search_fields = ["service", "action", "error_type"]
     readonly_fields = ["id", "timestamp"]
@@ -19,6 +25,12 @@ class ServiceMetricAdmin(admin.ModelAdmin):
 class CircuitBreakerStatusAdmin(admin.ModelAdmin):
     """Admin registration for circuit breaker state."""
 
-    list_display = ["service", "state", "failure_count", "failure_threshold", "updated_at"]
+    list_display = [
+        "service",
+        "state",
+        "failure_count",
+        "failure_threshold",
+        "updated_at",
+    ]
     list_filter = ["service", "state", "updated_at"]
     readonly_fields = ["id", "updated_at"]

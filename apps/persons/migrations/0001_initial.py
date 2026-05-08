@@ -71,9 +71,12 @@ class Migration(migrations.Migration):
                 "indexes": [
                     models.Index(fields=["dni"], name="person_dni_idx"),
                     models.Index(
-                        fields=["person_type", "status"], name="person_type_status_idx"
+                        fields=["person_type", "status"],
+                        name="person_type_status_idx",
                     ),
-                    models.Index(fields=["created_at"], name="person_created_at_idx"),
+                    models.Index(
+                        fields=["created_at"], name="person_created_at_idx"
+                    ),
                 ],
                 "unique_together": {("dni",)},
             },

@@ -37,20 +37,22 @@ if env_file.exists():
 
 DEBUG = env.bool("DEBUG")
 SECRET_KEY = env("SECRET_KEY")
-ALLOWED_HOSTS = [host.strip() for host in env("ALLOWED_HOSTS").split(",") if host.strip()]
+ALLOWED_HOSTS = [
+    host.strip() for host in env("ALLOWED_HOSTS").split(",") if host.strip()
+]
 
 INSTALLED_APPS = [
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
-    'rest_framework',
-    'corsheaders',
-    'apps.persons',
-    'apps.user_accounts',
-    'apps.tasks',
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    "rest_framework",
+    "corsheaders",
+    "apps.persons",
+    "apps.user_accounts",
+    "apps.tasks",
 ]
 
 

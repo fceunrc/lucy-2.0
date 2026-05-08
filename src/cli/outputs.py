@@ -30,6 +30,22 @@ def print_person(person_obj: "Person") -> None:
     _print_table(("Field", "Value"), rows)
 
 
+def print_persons(persons: Sequence["Person"]) -> None:
+    """Print multiple people as a table."""
+    rows = [
+        (
+            str(person.id),
+            person.dni,
+            person.nombre,
+            person.email_personal,
+            person.person_type,
+            person.status,
+        )
+        for person in persons
+    ]
+    _print_table(("ID", "DNI", "Nombre", "Email", "Type", "Status"), rows)
+
+
 def print_account(account_obj: "UserAccount") -> None:
     """Print a user account as a two-column table."""
     rows = [
@@ -40,6 +56,24 @@ def print_account(account_obj: "UserAccount") -> None:
         ("Status", account_obj.status),
     ]
     _print_table(("Field", "Value"), rows)
+
+
+def print_accounts(accounts: Sequence["UserAccount"]) -> None:
+    """Print multiple user accounts as a table."""
+    rows = [
+        (
+            str(account.id),
+            str(account.person_id),
+            account.service,
+            account.account_id,
+            account.status,
+        )
+        for account in accounts
+    ]
+    _print_table(
+        ("ID", "Person ID", "Service", "Account ID", "Status"),
+        rows,
+    )
 
 
 def print_health(health_dict: Mapping[str, Mapping[str, object]]) -> None:
@@ -74,7 +108,6 @@ def _print_table(
 def _format_row(row: Sequence[str], widths: Sequence[int]) -> str:
     """Return one padded table row."""
     values = [
-        str(value).ljust(widths[index])
-        for index, value in enumerate(row)
+        str(value).ljust(widths[index]) for index, value in enumerate(row)
     ]
     return "  ".join(values)
