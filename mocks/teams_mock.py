@@ -4,7 +4,7 @@ import uuid
 from datetime import datetime, timezone
 
 from mocks.base_mock import BaseResponse
-from mocks.fixtures import _storage
+from mocks.fixtures import VALID_TOKENS, _storage
 
 _NOT_FOUND_BODY = {
     "error": {
@@ -13,18 +13,35 @@ _NOT_FOUND_BODY = {
     }
 }
 
+_UNAUTHORIZED_BODY = {
+    "error": {
+        "code": "InvalidAuthenticationToken",
+        "message": "CompactToken parsing failed with error code: 80049217",
+    }
+}
+
+
+def _auth_error(token: str) -> BaseResponse | None:
+    """Return 401 if token is invalid, else None."""
+    if token != VALID_TOKENS["teams"]:
+        return BaseResponse(401, _UNAUTHORIZED_BODY)
+    return None
+
 
 class TeamsMock:
     """In-memory simulation of the Microsoft Graph API user endpoints."""
 
     def create_user(
         self,
+        token: str,
         user_principal_name: str,
         display_name: str,
         mail_nickname: str,
         password_profile: dict,
     ) -> BaseResponse:
-        """POST /v1.0/users — creates a user; 400 if userPrincipalName is duplicate."""
+        """POST /v1.0/users — 401 bad token, 400 duplicate UPN, 201 on success."""
+        if err := _auth_error(token):
+            return err
         if user_principal_name in _storage["teams_by_upn"]:
             return BaseResponse(
                 400,
@@ -57,15 +74,19 @@ class TeamsMock:
             },
         )
 
-    def get_user(self, user_id: str) -> BaseResponse:
-        """GET /v1.0/users/{id} — returns the full user; 404 if not found."""
+    def get_user(self, token: str, user_id: str) -> BaseResponse:
+        """GET /v1.0/users/{id} — 401 bad token, 404 not found, 200 on success."""
+        if err := _auth_error(token):
+            return err
         user = _storage["teams"].get(user_id)
         if not user:
             return BaseResponse(404, _NOT_FOUND_BODY)
         return BaseResponse(200, user)
 
-    def update_user(self, user_id: str, **kwargs: object) -> BaseResponse:
-        """PATCH /v1.0/users/{id} — updates allowed fields; 404 if not found."""
+    def update_user(self, token: str, user_id: str, **kwargs: object) -> BaseResponse:
+        """PATCH /v1.0/users/{id} — 401 bad token, 404 not found, 204 on success."""
+        if err := _auth_error(token):
+            return err
         user = _storage["teams"].get(user_id)
         if not user:
             return BaseResponse(404, _NOT_FOUND_BODY)
@@ -77,11 +98,14 @@ class TeamsMock:
 
     def assign_license(
         self,
+        token: str,
         user_id: str,
         sku_id: str,
         disabled_plans: list | None = None,
     ) -> BaseResponse:
-        """POST /v1.0/users/{id}/assignLicense — appends a license; 404 if not found."""
+        """POST /v1.0/users/{id}/assignLicense — 401 bad token, 404 not found, 200 on success."""
+        if err := _auth_error(token):
+            return err
         user = _storage["teams"].get(user_id)
         if not user:
             return BaseResponse(404, _NOT_FOUND_BODY)

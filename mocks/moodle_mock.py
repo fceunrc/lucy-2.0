@@ -16,13 +16,13 @@ class MoodleMock:
     """In-memory simulation of the Moodle webservice REST API."""
 
     def _check_token(self, token: str) -> BaseResponse | None:
-        """Return an error response if the token is invalid, else None."""
+        """Return 401 if the token is invalid, else None."""
         if token != VALID_TOKENS["moodle"]:
-            return BaseResponse(200, _INVALID_TOKEN_BODY)
+            return BaseResponse(401, _INVALID_TOKEN_BODY)
         return None
 
     def create_users(self, users: list[dict], token: str) -> BaseResponse:
-        """POST wsfunction=core_user_create_users — creates users; error if username exists."""
+        """POST wsfunction=core_user_create_users — 401 bad token, 400 duplicate username."""
         if err := self._check_token(token):
             return err
         result = []
@@ -30,7 +30,7 @@ class MoodleMock:
             username = user.get("username", "")
             if username in _storage["moodle_by_username"]:
                 return BaseResponse(
-                    200,
+                    400,
                     {
                         "exception": "invalid_parameter_exception",
                         "errorcode": "invalidparameter",
@@ -56,7 +56,7 @@ class MoodleMock:
         return BaseResponse(200, result)
 
     def enrol_users(self, enrollments: list[dict], token: str) -> BaseResponse:
-        """POST wsfunction=core_enrol_enrol_users — records enrollments; returns null on success."""
+        """POST wsfunction=core_enrol_enrol_users — 401 bad token, null body on success."""
         if err := self._check_token(token):
             return err
         _storage["moodle_enrollments"].extend(enrollments)
@@ -65,7 +65,7 @@ class MoodleMock:
     def get_users_by_field(
         self, field: str, values: list[str], token: str
     ) -> BaseResponse:
-        """GET wsfunction=core_user_get_users_by_field — returns users matching field/values."""
+        """GET wsfunction=core_user_get_users_by_field — 401 bad token, list on success."""
         if err := self._check_token(token):
             return err
         matched = [
