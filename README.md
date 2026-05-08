@@ -171,12 +171,42 @@ source venv/bin/activate
 celery -A config.celery beat --loglevel=info
 ```
 
+### Mock Services
+
+Servidor local que simula Teams, Moodle y SIAL sin tocar los servicios reales.
+Documentación completa: [docs/mocks.md](docs/mocks.md)
+
+```bash
+# Levantar el servidor en localhost:8001
+python mocks/server.py
+
+# Verificar
+curl http://localhost:8001/health
+
+# Reset del storage en caliente
+curl -X POST http://localhost:8001/admin/reset
+```
+
+Los mocks también se usan directamente en tests unitarios sin Flask:
+
+```python
+from mocks.teams_mock import TeamsMock
+from mocks.fixtures import reset_storage
+
+reset_storage()
+r = TeamsMock().create_user("juan@uti.edu.ar", "Juan", "juan", {})
+assert r.status_code == 201
+```
+
+---
+
 ### CLI
 
 Documentación completa:
 
 - [CLI Reference](docs/CLI.md)
 - [CLI Examples](docs/CLI_EXAMPLES.md)
+- [Mock Services](docs/mocks.md)
 
 ```bash
 python src/cli/main.py person create --dni 12345678 --nombre "Juan" --email "juan@unrc.edu.ar" --type student
