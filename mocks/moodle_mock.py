@@ -41,6 +41,7 @@ class MoodleMock:
             numeric_id = int(raw_id, 16) % 100_000 + 1
             user_record = {
                 "id": raw_id,
+                "numeric_id": numeric_id,
                 "username": username,
                 "firstname": user.get("firstname", ""),
                 "lastname": user.get("lastname", ""),
@@ -74,3 +75,18 @@ class MoodleMock:
             if str(u.get(field, "")) in values
         ]
         return BaseResponse(200, matched)
+
+    def get_enrolled_users(self, token: str, course_id: int) -> BaseResponse:
+        """GET wsfunction=core_enrol_get_enrolled_users — users enrolled in a given course."""
+        if err := self._check_token(token):
+            return err
+        enrolled_ids = {
+            e["userid"]
+            for e in _storage["moodle_enrollments"]
+            if e.get("courseid") == course_id
+        }
+        result = []
+        for user in _storage["moodle_users"].values():
+            if user["id"] in enrolled_ids or user["numeric_id"] in enrolled_ids:
+                result.append(user)
+        return BaseResponse(200, result)

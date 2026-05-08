@@ -27,6 +27,7 @@ env = environ.Env(
     TEAMS_TOKEN=(str, "your-token"),
     MOODLE_URL=(str, "https://your-moodle"),
     MOODLE_TOKEN=(str, "your-token"),
+    MOCK_SERVER_URL=(str, "http://localhost:8001"),
     EMAIL_HOST=(str, "smtp.gmail.com"),
     EMAIL_PORT=(int, 587),
 )
@@ -130,6 +131,7 @@ TEAMS_GRAPH_API_URL = env("TEAMS_GRAPH_API_URL")
 TEAMS_TOKEN = env("TEAMS_TOKEN")
 MOODLE_URL = env("MOODLE_URL")
 MOODLE_TOKEN = env("MOODLE_TOKEN")
+MOCK_SERVER_URL = env("MOCK_SERVER_URL")
 EMAIL_HOST = env("EMAIL_HOST")
 EMAIL_PORT = env.int("EMAIL_PORT")
 

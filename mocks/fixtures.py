@@ -3,6 +3,17 @@
 import random
 from datetime import datetime, timezone
 
+_CARRERAS = [
+    "Ingeniería en Sistemas",
+    "Licenciatura en Informática",
+    "Ingeniería Civil",
+    "Administración de Empresas",
+    "Contaduría Pública",
+    "Medicina",
+    "Derecho",
+    "Psicología",
+]
+
 _storage: dict = {
     "teams": {},               # user_id -> user dict
     "teams_by_upn": {},        # userPrincipalName -> user_id
@@ -77,3 +88,51 @@ def seed_sial(aspirantes: list[dict] | None = None) -> None:
     """Populate the SIAL store with test data (10 aspirantes by default)."""
     for aspirante in aspirantes or generate_aspirantes(10):
         _storage["sial"][aspirante["dni"]] = aspirante
+
+
+# ---------------------------------------------------------------------------
+# Fixture-grade generators (synced with apps/dashboard/fixtures.py)
+# ---------------------------------------------------------------------------
+
+_FIXTURE_FIRST_NAMES = [
+    "Juan", "María", "Carlos", "Ana", "Luis", "Laura", "Pedro", "Sofía",
+    "Roberto", "Elena", "Diego", "Carmen", "Miguel", "Lucía", "Pablo", "Isabel",
+]
+_FIXTURE_LAST_NAMES = [
+    "García", "López", "Martínez", "González", "Rodríguez", "Fernández",
+    "Hernández", "Pérez", "Sánchez", "Romero", "Torres", "Díaz",
+]
+
+
+def generate_mock_aspirantes(count: int = 100) -> list[dict]:
+    """
+    Return ``count`` deterministic aspirantes with DNI 70000001–(70000000+count).
+    DNIs and names are identical to those created by ``populate_dashboard``,
+    so the SIAL mock stays in sync with the Django database.
+    """
+    result = []
+    for i in range(1, count + 1):
+        dni      = f"7000{i:04d}"
+        nombre   = _FIXTURE_FIRST_NAMES[(i - 1) % len(_FIXTURE_FIRST_NAMES)]
+        apellido = _FIXTURE_LAST_NAMES [(i - 1) % len(_FIXTURE_LAST_NAMES)]
+        estado   = "suspendido" if i > 95 else "activo"
+        tipo     = "estudiante" if i <= 60 else ("posgrado" if i <= 85 else "civil")
+        carrera  = _CARRERAS[(i - 1) % len(_CARRERAS)]
+        result.append({
+            "dni": dni,
+            "nombre": nombre,
+            "apellido": apellido,
+            "nombre_completo": f"{nombre} {apellido}",
+            "email": f"{nombre.lower()}.{apellido.lower()}{dni[-4:]}@ejemplo.edu.ar",
+            "carrera": carrera,
+            "estado": estado,
+            "tipo": tipo,
+            "created_at": datetime.now(timezone.utc).isoformat(),
+        })
+    return result
+
+
+def seed_sial_with_fixtures(count: int = 100) -> None:
+    """Populate the SIAL store with the same 100 aspirantes as the Django fixtures."""
+    for asp in generate_mock_aspirantes(count):
+        _storage["sial"][asp["dni"]] = asp

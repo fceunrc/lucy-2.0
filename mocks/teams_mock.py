@@ -113,3 +113,21 @@ class TeamsMock:
             {"skuId": sku_id, "disabledPlans": disabled_plans or []}
         )
         return BaseResponse(200, user)
+
+    def get_users_batch(self, token: str, users_list: list[str]) -> BaseResponse:
+        """
+        POST /v1.0/users/batch — resolve a list of UPNs or user IDs to full user objects.
+        Returns {"value": [...], "count": N}. Unknown identifiers are silently skipped.
+        """
+        if err := _auth_error(token):
+            return err
+        result = []
+        for identifier in users_list:
+            user = _storage["teams"].get(identifier)
+            if not user:
+                uid = _storage["teams_by_upn"].get(identifier)
+                if uid:
+                    user = _storage["teams"].get(uid)
+            if user:
+                result.append(user)
+        return BaseResponse(200, {"value": result, "count": len(result)})

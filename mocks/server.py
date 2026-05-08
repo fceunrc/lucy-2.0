@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Header, Query, Request
 from fastapi.responses import JSONResponse
 
-from mocks.fixtures import reset_storage, seed_sial
+from mocks.fixtures import reset_storage, seed_sial_with_fixtures
 from mocks.moodle_mock import MoodleMock
 from mocks.sial_mock import SialMock
 from mocks.teams_mock import TeamsMock
@@ -14,7 +14,7 @@ from mocks.teams_mock import TeamsMock
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     reset_storage()
-    seed_sial()
+    seed_sial_with_fixtures()
     yield
 
 
@@ -86,6 +86,20 @@ async def teams_update_user(
     return _resp(_teams.update_user(token=_bearer(authorization), user_id=user_id, **body))
 
 
+@app.post("/teams/v1.0/users/batch")
+async def teams_get_users_batch(
+    request: Request,
+    authorization: str | None = Header(None),
+):
+    body = await request.json()
+    return _resp(
+        _teams.get_users_batch(
+            token=_bearer(authorization),
+            users_list=body.get("ids", []),
+        )
+    )
+
+
 @app.post("/teams/v1.0/users/{user_id}/assignLicense")
 async def teams_assign_license(
     user_id: str,
@@ -131,6 +145,10 @@ async def moodle_api(
         values = request.query_params.getlist("values[]")
         return _resp(_moodle.get_users_by_field(field, values, token))
 
+    if wsfunction == "core_enrol_get_enrolled_users":
+        course_id = int(request.query_params.get("courseid", 0))
+        return _resp(_moodle.get_enrolled_users(token=token, course_id=course_id))
+
     return JSONResponse(
         content={
             "exception": "moodle_exception",
@@ -149,9 +167,28 @@ async def moodle_api(
 @app.get("/sial/api/aspirantes")
 def sial_list(
     estado: str | None = Query(None),
+    page: int = Query(1, ge=1),
+    page_size: int = Query(20, ge=1, le=200),
     authorization: str | None = Header(None),
 ):
-    return _resp(_sial.list_aspirantes(token=_bearer(authorization), estado=estado))
+    r = _sial.list_aspirantes(token=_bearer(authorization), estado=estado)
+    if r.status_code != 200:
+        return _resp(r)
+    data = r.json()
+    results = data["results"]
+    total = data["count"]
+    start = (page - 1) * page_size
+    end = start + page_size
+    return JSONResponse(
+        content={
+            "count": total,
+            "page": page,
+            "page_size": page_size,
+            "num_pages": max(1, -(-total // page_size)),
+            "results": results[start:end],
+        },
+        status_code=200,
+    )
 
 
 @app.post("/sial/api/aspirantes", status_code=201)
@@ -189,7 +226,7 @@ async def sial_update(
 @app.post("/admin/reset")
 def admin_reset():
     reset_storage()
-    seed_sial()
+    seed_sial_with_fixtures()
     return {"status": "reset", "message": "All mock stores cleared and re-seeded"}
 
 

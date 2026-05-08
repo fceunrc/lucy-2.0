@@ -18,3 +18,8 @@ claude_*
 *.claude
 .claude/
 claude_sessions/
+# Node
+node_modules/
+dist/
+.env.local
+.DS_Store

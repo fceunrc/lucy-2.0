@@ -7,6 +7,33 @@ from apps.persons.models import Person
 from apps.user_accounts.models import UserAccount
 
 
+class HealthServiceSerializer(serializers.Serializer):
+    name = serializers.CharField()
+    status = serializers.ChoiceField(choices=["ok", "error", "slow", "unknown"])
+    details = serializers.CharField(allow_blank=True, default="")
+
+
+class HealthSerializer(serializers.Serializer):
+    services = HealthServiceSerializer(many=True)
+
+
+class MetricsSerializer(serializers.Serializer):
+    total_personas = serializers.IntegerField()
+    by_type = serializers.DictField(child=serializers.IntegerField())
+    accounts = serializers.DictField(child=serializers.IntegerField())
+    errors_24h = serializers.DictField(child=serializers.IntegerField())
+
+
+class AlertSerializer(serializers.Serializer):
+    severity = serializers.ChoiceField(choices=["critical", "warning", "info"])
+    message = serializers.CharField()
+    timestamp = serializers.CharField()
+
+
+class AlertsSerializer(serializers.Serializer):
+    alerts = AlertSerializer(many=True)
+
+
 class AccountSummarySerializer(serializers.ModelSerializer):
     class Meta:
         model = UserAccount

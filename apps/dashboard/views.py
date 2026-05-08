@@ -152,6 +152,33 @@ def _svc_check(svc_key: str, label: str) -> dict:
         return {"name": label, "status": "error", "details": str(exc)[:120]}
 
 
+def _mock_services_check() -> list[dict]:
+    """Probe the mock server; return all-OK entries or fall back to DB checks."""
+    try:
+        import requests as req_lib
+
+        t0 = time.monotonic()
+        resp = req_lib.get(
+            f"{settings.MOCK_SERVER_URL}/health",
+            timeout=2,
+        )
+        ms = (time.monotonic() - t0) * 1000
+        if resp.status_code == 200:
+            svc_names = {"teams": "Teams API", "moodle": "Moodle API", "sial": "SIAL API"}
+            listed = resp.json().get("services", list(svc_names.keys()))
+            return [
+                {"name": svc_names.get(s, s), "status": "ok", "details": f"Mock OK | {ms:.1f}ms"}
+                for s in listed
+            ]
+    except Exception:
+        pass
+    return [
+        _svc_check("teams", "Teams API"),
+        _svc_check("moodle", "Moodle API"),
+        _svc_check("sial", "SIAL API"),
+    ]
+
+
 class HealthAPIView(APIView):
     def get(self, request):
         return Response(
@@ -159,9 +186,7 @@ class HealthAPIView(APIView):
                 "services": [
                     _pg_check(),
                     _redis_check(),
-                    _svc_check("teams", "Teams API"),
-                    _svc_check("moodle", "Moodle API"),
-                    _svc_check("sial", "SIAL API"),
+                    *_mock_services_check(),
                 ]
             }
         )
