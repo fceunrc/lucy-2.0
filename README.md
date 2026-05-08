@@ -187,14 +187,14 @@ curl http://localhost:8001/health
 curl -X POST http://localhost:8001/admin/reset
 ```
 
-Los mocks también se usan directamente en tests unitarios sin Flask:
+Los mocks también se usan directamente en tests unitarios sin servidor:
 
 ```python
 from mocks.teams_mock import TeamsMock
-from mocks.fixtures import reset_storage
+from mocks.fixtures import reset_storage, VALID_TOKENS
 
 reset_storage()
-r = TeamsMock().create_user("juan@uti.edu.ar", "Juan", "juan", {})
+r = TeamsMock().create_user(VALID_TOKENS["teams"], "juan@uti.edu.ar", "Juan", "juan", {})
 assert r.status_code == 201
 ```
 
