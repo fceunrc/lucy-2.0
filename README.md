@@ -1,10 +1,3 @@
----
-File: README.md
-Description: Guía principal de LUCY 2.0: arquitectura, stack, setup, desarrollo, base de datos, configuración, debugging, performance y producción.
-Date: Mayo 2026
-Autor: Carlos Dagorret - MT³
----
-
 # LUCY 2.0 - Sistema de Orquestación de Identidades Universitarias
 
 Sistema híbrido Django + Clean Architecture para gestionar identidades en Microsoft Teams, Moodle y otros servicios.
