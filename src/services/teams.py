@@ -1,0 +1,32 @@
+"""Microsoft Teams service client facade."""
+
+import uuid
+
+from src.domain.enums import ServiceType
+from src.domain.person import Person
+from src.domain.user_account import UserAccount
+from src.services.base import BaseService
+
+
+class TeamsService(BaseService):
+    """Service facade for Microsoft Teams account provisioning."""
+
+    def __init__(self, graph_api_url: str, token: str, request_timeout: int = 5) -> None:
+        """Initialize the Teams service client."""
+        super().__init__(name=ServiceType.TEAMS.value, request_timeout=request_timeout)
+        self.graph_api_url = graph_api_url
+        self.token = token
+
+    def create_user(self, person: Person) -> UserAccount:
+        """Create a Microsoft Teams account for a person."""
+
+        def action() -> UserAccount:
+            person.validate()
+            return UserAccount(
+                id=str(uuid.uuid4()),
+                person_id=person.id,
+                service=ServiceType.TEAMS,
+                account_id=f"{person.dni}-{ServiceType.TEAMS.value}",
+            )
+
+        return self.call(action)

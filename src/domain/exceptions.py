@@ -1,0 +1,29 @@
+"""Domain exceptions for Lucy 2.0."""
+
+
+class DomainError(Exception):
+    """Base class for all Lucy domain errors."""
+
+
+class InvalidDNI(DomainError):
+    """Raised when a DNI does not satisfy domain validation rules."""
+
+
+class InvalidEmail(DomainError):
+    """Raised when an email address does not satisfy domain validation rules."""
+
+
+class PersonNotFound(DomainError):
+    """Raised when a person cannot be found in the selected repository."""
+
+
+class ServiceNotAvailable(DomainError):
+    """Raised when an external service cannot complete an operation."""
+
+
+class CircuitBreakerOpen(ServiceNotAvailable):
+    """Raised when a service call is blocked by an open circuit breaker."""
+
+
+class ValidationError(DomainError):
+    """Raised when a domain object is internally inconsistent."""
