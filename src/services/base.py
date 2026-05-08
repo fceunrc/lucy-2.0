@@ -1,4 +1,9 @@
-"""Base service infrastructure including a circuit breaker."""
+"""
+File: src/services/base.py
+Description: BaseService con circuit breaker.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
 
 from collections.abc import Callable
 from datetime import datetime, timedelta

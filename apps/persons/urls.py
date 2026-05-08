@@ -1,4 +1,9 @@
-"""Person API routes."""
+"""
+File: apps/persons/urls.py
+Description: URLs para persons API.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
 
 from django.urls import path
 

@@ -1,3 +1,10 @@
+---
+File: README.md
+Description: Guía principal de LUCY 2.0: arquitectura, stack, setup, desarrollo, base de datos, configuración, debugging, performance y producción.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+---
+
 # LUCY 2.0 - Sistema de Orquestación de Identidades Universitarias
 
 Sistema híbrido Django + Clean Architecture para gestionar identidades en Microsoft Teams, Moodle y otros servicios.
@@ -173,9 +180,14 @@ celery -A config.celery beat --loglevel=info
 
 ### CLI
 
+Documentación completa:
+
+- [CLI Reference](docs/CLI.md)
+- [CLI Examples](docs/CLI_EXAMPLES.md)
+
 ```bash
-python src/cli/main.py person create --dni 12345678 --nombre "Juan" --type student
-python src/cli/main.py actions create_user_teams --person-id abc-123
+python src/cli/main.py person create --dni 12345678 --nombre "Juan" --email "juan@unrc.edu.ar" --type student
+python src/cli/main.py actions create_user_teams --person-id 550e8400-e29b-41d4-a716-446655440000
 python src/cli/main.py health status
 ```
 

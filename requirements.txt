@@ -1,3 +1,8 @@
+# File: requirements.txt
+# Description: Dependencias Python para Django 5.2, DRF, Celery, psycopg, redis, click, pytest y herramientas.
+# Date: Mayo 2026
+# Autor: Carlos Dagorret - MT³
+
 Django==5.2
 djangorestframework==3.14.0
 django-cors-headers==4.3.1

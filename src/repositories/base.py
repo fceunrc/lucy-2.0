@@ -1,4 +1,9 @@
-"""Repository abstractions used by application use cases."""
+"""
+File: src/repositories/base.py
+Description: Protocolo base para repositorios.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
 
 from typing import Protocol, TypeVar
 

@@ -1,4 +1,9 @@
-"""Compatibility import for the project Celery app."""
+"""
+File: apps/tasks/celery_app.py
+Description: Import de compatibilidad para Celery.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
 
 from config.celery import app
 

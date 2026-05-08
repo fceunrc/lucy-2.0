@@ -1,4 +1,9 @@
-"""Django persistence model for external user accounts."""
+"""
+File: apps/user_accounts/models.py
+Description: Django ORM model UserAccount.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
 
 import uuid
 

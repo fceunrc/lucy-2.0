@@ -1,4 +1,9 @@
-"""Pure saga state objects for user provisioning workflows."""
+"""
+File: src/domain/saga.py
+Description: Entidades de dominio para SAGA pattern.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
 
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional

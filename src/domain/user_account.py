@@ -1,4 +1,9 @@
-"""Pure user-account domain entity."""
+"""
+File: src/domain/user_account.py
+Description: Modelo de dominio UserAccount.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
 
 from dataclasses import dataclass
 from datetime import datetime

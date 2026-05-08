@@ -1,4 +1,9 @@
-"""Pure person domain entities."""
+"""
+File: src/domain/person.py
+Description: Modelos de dominio para personas.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
 
 from dataclasses import dataclass
 from datetime import datetime

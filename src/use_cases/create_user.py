@@ -1,4 +1,9 @@
-"""Generic user-account creation use case."""
+"""
+File: src/use_cases/create_user.py
+Description: Use case genérico para crear cuentas.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
 
 from dataclasses import dataclass
 from typing import Mapping, Protocol

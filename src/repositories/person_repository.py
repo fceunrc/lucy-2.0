@@ -1,4 +1,9 @@
-"""Person repository abstractions and in-memory implementation."""
+"""
+File: src/repositories/person_repository.py
+Description: Contrato e implementación in-memory de personas.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
 
 from typing import Dict, List, Protocol
 

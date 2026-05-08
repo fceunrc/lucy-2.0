@@ -1,3 +1,10 @@
+---
+File: docs/thinking/ENUMS_CENTRALIZADOS.md
+Description: Enums centralizados de LUCY 2.0 con métodos útiles y mapeos.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+---
+
 # LUCY 2.0 - ENUMS CENTRALIZADOS
 
 **Objetivo:** Un único lugar para todos los enums.

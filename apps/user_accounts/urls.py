@@ -1,4 +1,9 @@
-"""User-account API routes."""
+"""
+File: apps/user_accounts/urls.py
+Description: URLs para user accounts API.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
 
 from django.urls import path
 

@@ -1,4 +1,9 @@
-"""Django settings for Lucy 2.0."""
+"""
+File: config/settings.py
+Description: Django settings del proyecto.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
 
 import os
 from pathlib import Path

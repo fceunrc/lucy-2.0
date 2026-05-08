@@ -1,4 +1,9 @@
-"""Django admin configuration for user accounts."""
+"""
+File: apps/user_accounts/admin.py
+Description: Django admin para UserAccount.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
 
 from django.contrib import admin
 

@@ -1,4 +1,9 @@
-"""Teams user-account creation use case."""
+"""
+File: src/use_cases/create_user_teams.py
+Description: Use case para crear usuario en Teams.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
 
 from src.domain.person import Person
 from src.domain.user_account import UserAccount

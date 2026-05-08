@@ -1,4 +1,9 @@
-"""Serializers for user-account API resources."""
+"""
+File: apps/user_accounts/serializers.py
+Description: DRF serializer para UserAccount.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
 
 from rest_framework import serializers
 

@@ -1,3 +1,10 @@
+"""
+File: config/urls.py
+Description: Django URL routing del proyecto.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
+
 from django.contrib import admin
 from django.http import JsonResponse
 from django.urls import include, path

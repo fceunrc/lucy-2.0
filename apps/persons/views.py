@@ -1,4 +1,9 @@
-"""Person API views."""
+"""
+File: apps/persons/views.py
+Description: DRF views para CRUD de personas.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
 
 from rest_framework import generics
 

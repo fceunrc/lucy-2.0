@@ -1,4 +1,9 @@
-"""Microsoft Teams service client facade."""
+"""
+File: src/services/teams.py
+Description: TeamsService para cuentas Microsoft Teams.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
 
 import uuid
 

@@ -1,3 +1,10 @@
+"""
+File: config/celery.py
+Description: Celery app configuration.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
+
 import os
 from celery import Celery
 

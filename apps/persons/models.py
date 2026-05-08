@@ -1,4 +1,9 @@
-"""Django persistence model for persons."""
+"""
+File: apps/persons/models.py
+Description: Django ORM model Person y conversión a dominio.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
 
 import uuid
 

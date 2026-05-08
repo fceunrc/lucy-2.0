@@ -1,4 +1,9 @@
-"""Evelia service client facade."""
+"""
+File: src/services/evelia.py
+Description: EveliaService para cuentas manuales.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
 
 import uuid
 

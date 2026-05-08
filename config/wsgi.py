@@ -1,4 +1,9 @@
-"""WSGI entrypoint for Lucy 2.0."""
+"""
+File: config/wsgi.py
+Description: WSGI entry point para producción.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
 
 import os
 

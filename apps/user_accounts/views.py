@@ -1,4 +1,9 @@
-"""User-account API views."""
+"""
+File: apps/user_accounts/views.py
+Description: DRF views para cuentas externas.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
 
 from rest_framework import generics
 

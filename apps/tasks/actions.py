@@ -1,4 +1,9 @@
-"""Celery task actions for external account provisioning."""
+"""
+File: apps/tasks/actions.py
+Description: Celery tasks para provisioning externo.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
 
 from typing import Protocol
 

@@ -1,5 +1,10 @@
 #!/usr/bin/env python
-"""Django administrative utility for Lucy 2.0."""
+"""
+File: manage.py
+Description: Django management script.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
 
 import os
 import sys

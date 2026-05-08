@@ -1,4 +1,9 @@
-"""Domain enumerations and enum validation helpers."""
+"""
+File: src/domain/enums.py
+Description: Enums centralizados del dominio.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
 
 from enum import StrEnum
 

@@ -1,4 +1,9 @@
-"""Evelia user-account creation use case."""
+"""
+File: src/use_cases/create_user_evelia.py
+Description: Use case para crear usuario en Evelia.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
 
 from src.domain.person import Person
 from src.domain.user_account import UserAccount

@@ -1,4 +1,9 @@
-"""Django admin configuration for persons."""
+"""
+File: apps/persons/admin.py
+Description: Django admin para Person.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
 
 from django.contrib import admin
 

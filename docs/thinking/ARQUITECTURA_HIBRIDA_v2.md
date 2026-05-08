@@ -1,3 +1,10 @@
+---
+File: docs/thinking/ARQUITECTURA_HIBRIDA_v2.md
+Description: Arquitectura híbrida de LUCY 2.0 con niveles, principios, flujos y decisiones de diseño.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+---
+
 # LUCY 2.0 - ARQUITECTURA HÍBRIDA v2 (Genérica: Person-centric)
 
 **Objetivo:** Sistema genérico que funciona con cualquier tipo de persona (Student, Postgraduate, Civilian).

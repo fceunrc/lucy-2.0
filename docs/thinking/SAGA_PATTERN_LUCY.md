@@ -1,3 +1,10 @@
+---
+File: docs/thinking/SAGA_PATTERN_LUCY.md
+Description: SAGA pattern de LUCY 2.0 con flujo, compensación, estados y rollback.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+---
+
 # LUCY 2.0 - SAGA PATTERN (Transacciones Distribuidas)
 
 **Problema:** Crear estudiante afecta 3 servicios (Teams, Moodle, Email).

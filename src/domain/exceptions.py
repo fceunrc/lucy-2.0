@@ -1,4 +1,9 @@
-"""Domain exceptions for Lucy 2.0."""
+"""
+File: src/domain/exceptions.py
+Description: Excepciones de dominio de LUCY.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+"""
 
 
 class DomainError(Exception):
