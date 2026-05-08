@@ -1,10 +1,3 @@
----
-File: docs/CLI.md
-Description: Referencia completa de CLI: setup, comandos, flujo típico, errores, desarrollo avanzado y troubleshooting.
-Date: Mayo 2026
-Autor: Carlos Dagorret - MT³
----
-
 # LUCY 2.0 - CLI Commands
 
 | Campo | Valor |
