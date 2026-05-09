@@ -1,4 +1,12 @@
-"""Dashboard serializers — read-only views over Person, UserAccount, AuditLog."""
+"""
+Dashboard Serializers — Data transformation for frontend.
+
+PersonDashboardSerializer:
+  - Persona completa con cuentas anidadas.
+
+AccountSummarySerializer:
+  - Cuenta individual: id, service, account_id, status.
+"""
 
 from rest_framework import serializers
 
@@ -35,12 +43,16 @@ class AlertsSerializer(serializers.Serializer):
 
 
 class AccountSummarySerializer(serializers.ModelSerializer):
+    """Resumen minimo de una cuenta para tabla/expansion en dashboard."""
+
     class Meta:
         model = UserAccount
-        fields = ["service", "account_id", "status"]
+        fields = ["id", "service", "account_id", "status"]
 
 
 class PersonDashboardSerializer(serializers.ModelSerializer):
+    """Persona con relacion accounts para render en DataTable de Personas."""
+
     accounts = AccountSummarySerializer(
         many=True,
         read_only=True,

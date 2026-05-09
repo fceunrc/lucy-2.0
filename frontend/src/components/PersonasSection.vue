@@ -447,15 +447,24 @@ onMounted(loadPersons);
   color: #fff;
 }
 
+/* Account row styling */
 .account-row {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 10px 0;
-  padding: 10px;
-  background: #fff;
-  border-radius: 4px;
-  border: 1px solid #e0e0e0;
+  margin: 12px 0;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+}
+
+.account-row:hover {
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  border-color: #cbd5e1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
 .account-actions {
@@ -465,65 +474,86 @@ onMounted(loadPersons);
   align-items: center;
 }
 
+/* ACCOUNT ACTION BUTTONS */
 .action-btn {
-  padding: 6px 12px;
+  padding: 8px 14px;
   border: none;
-  border-radius: 3px;
+  border-radius: 6px;
   cursor: pointer;
-  font-size: 12px;
-  font-weight: bold;
+  font-size: 13px;
+  font-weight: 600;
   white-space: nowrap;
-  transition: all 0.2s;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .action-btn:hover {
-  opacity: 0.85;
-  transform: translateY(-1px);
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.action-btn:active {
+  transform: translateY(0);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
+/* Teams: Block */
 .btn-block {
-  background: #dc3545;
-  color: white;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: #fff;
+  border-left: 3px solid #7f1d1d;
 }
 
 .btn-block:hover {
-  background: #c82333;
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
 }
 
-.btn-unblock {
-  background: #28a745;
-  color: white;
-}
-
-.btn-unblock:hover {
-  background: #218838;
-}
-
+/* Teams: Suspend */
 .btn-suspend {
-  background: #ffc107;
-  color: black;
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #1f2937;
+  border-left: 3px solid #92400e;
+  font-weight: 700;
 }
 
 .btn-suspend:hover {
-  background: #e0a800;
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
 }
 
+/* Teams: Unblock */
+.btn-unblock {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #fff;
+  border-left: 3px solid #064e3b;
+}
+
+.btn-unblock:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+
+/* Moodle: Deactivate */
 .btn-deactivate {
-  background: #ffc107;
-  color: black;
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  color: #fff;
+  border-left: 3px solid #7c2d12;
+  font-weight: 700;
 }
 
 .btn-deactivate:hover {
-  background: #e0a800;
+  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
 }
 
+/* Moodle: Activate */
 .btn-activate {
-  background: #28a745;
-  color: white;
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  color: #fff;
+  border-left: 3px solid #15803d;
 }
 
 .btn-activate:hover {
-  background: #218838;
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
 }
 </style>

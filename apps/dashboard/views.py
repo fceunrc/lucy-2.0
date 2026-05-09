@@ -1,13 +1,28 @@
-"""Dashboard views — TemplateView + read-only JSON APIs."""
+"""
+Dashboard Views — LUCY 2.0 Identity Orchestration System.
 
+Este modulo expone endpoints REST para el dashboard Vue:
+- PersonListAPIView: lista personas con paginacion y filtros.
+- MetricsAPIView: metricas (totales, por tipo, errores recientes).
+- HealthAPIView: estado de servicios (PostgreSQL, Redis, Teams, Moodle, SIAL).
+- AuditAPIView: log de auditoria con filtros por texto y fechas.
+- AlertsAPIView: alertas de circuit breakers y errores recientes.
+- account_change_status: cambio de estado de cuentas por servicio.
+"""
+
+import json
 import time
 from datetime import timedelta
+from pathlib import Path
 
 from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.db import connection
 from django.db.models import Count, Q
 from django.utils import timezone
 from django.views.generic import TemplateView
+from rest_framework import status as http_status
+from rest_framework.decorators import api_view
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -35,6 +50,30 @@ class _Pagination(PageNumberPagination):
 class DashboardView(TemplateView):
     template_name = "dashboard/index.html"
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context.update(self._vite_assets())
+        return context
+
+    def _vite_assets(self):
+        """Resolve built Vite assets from manifest for Django template."""
+        manifest_path = Path(settings.BASE_DIR) / "frontend" / "dist" / ".vite" / "manifest.json"
+        if not manifest_path.exists():
+            return {"vite_entry_js": "", "vite_entry_css": []}
+
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return {"vite_entry_js": "", "vite_entry_css": []}
+
+        entry = manifest.get("src/main.js") or manifest.get("index.html") or {}
+        js_file = entry.get("file", "")
+        css_files = entry.get("css", [])
+        return {
+            "vite_entry_js": f"{settings.STATIC_URL}{js_file}" if js_file else "",
+            "vite_entry_css": [f"{settings.STATIC_URL}{css}" for css in css_files],
+        }
+
 
 # ---------------------------------------------------------------------------
 # Persons
@@ -42,7 +81,18 @@ class DashboardView(TemplateView):
 
 
 class PersonListAPIView(APIView):
+    """
+    Endpoint: GET /dashboard/api/persons
+
+    Lista personas con:
+    - paginacion (20 por pagina por defecto),
+    - busqueda por DNI o nombre,
+    - filtros por tipo, estado y fuente,
+    - prefetch de cuentas relacionadas.
+    """
+
     def get(self, request):
+        # Base queryset optimizado para expansion de cuentas en frontend.
         qs = Person.objects.prefetch_related("accounts").order_by("nombre")
 
         if q := request.query_params.get("search", "").strip():
@@ -56,6 +106,7 @@ class PersonListAPIView(APIView):
 
         paginator = _Pagination()
         page = paginator.paginate_queryset(qs, request)
+        # El serializer entrega personas con accounts anidadas.
         return paginator.get_paginated_response(
             PersonDashboardSerializer(page, many=True).data
         )
@@ -273,3 +324,50 @@ class AlertsAPIView(APIView):
 
         alerts.sort(key=lambda a: a["timestamp"], reverse=True)
         return Response({"alerts": alerts[:30]})
+
+
+@api_view(["PATCH"])
+def account_change_status(request, account_id):
+    """
+    Endpoint: PATCH /dashboard/api/accounts/{id}/status
+
+    Cambia el estado de una cuenta y delega validacion por servicio al modelo:
+    - Teams: active, blocked, suspended
+    - Moodle: active, inactive
+    - SIAL: active, graduated, abandoned
+
+    Request: { "status": "<new_status>" }
+    Response: { id, service, status, message }
+    """
+    try:
+        account = UserAccount.objects.get(id=account_id)
+    except UserAccount.DoesNotExist:
+        return Response(
+            {"error": "Account not found"},
+            status=http_status.HTTP_404_NOT_FOUND,
+        )
+
+    new_status = request.data.get("status")
+    if not new_status:
+        return Response(
+            {"error": "status required"},
+            status=http_status.HTTP_400_BAD_REQUEST,
+        )
+
+    try:
+        # change_status valida transicion, persiste y audita en AuditLog.
+        account.change_status(new_status, user=request.user if request.user.is_authenticated else None)
+        return Response(
+            {
+                "id": str(account.id),
+                "service": account.service,
+                "status": account.status,
+                "message": f"Status changed to {new_status}",
+            },
+            status=http_status.HTTP_200_OK,
+        )
+    except ValidationError as exc:
+        return Response(
+            {"error": str(exc)},
+            status=http_status.HTTP_400_BAD_REQUEST,
+        )

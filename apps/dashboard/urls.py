@@ -3,6 +3,7 @@
 from django.urls import path
 
 from .views import (
+    account_change_status,
     AlertsAPIView,
     AuditAPIView,
     DashboardView,
@@ -18,4 +19,9 @@ urlpatterns = [
     path("api/health", HealthAPIView.as_view(), name="dashboard-health"),
     path("api/audit", AuditAPIView.as_view(), name="dashboard-audit"),
     path("api/alerts", AlertsAPIView.as_view(), name="dashboard-alerts"),
+    path(
+        "api/accounts/<uuid:account_id>/status",
+        account_change_status,
+        name="account-change-status",
+    ),
 ]

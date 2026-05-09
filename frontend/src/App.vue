@@ -20,20 +20,20 @@ const tabs = [
 
 <template>
   <div>
-    <header id="topbar">
+    <header id="topbar" class="app-header">
       <i class="pi pi-id-card" />
       <div>
-        <h1>LUCY 2.0</h1>
-        <div class="subtitle">Panel de administracion de identidades</div>
+        <h1 class="app-logo">LUCY 2.0</h1>
+        <div class="subtitle app-subtitle">Panel de administracion de identidades</div>
       </div>
     </header>
 
-    <nav class="tab-nav" aria-label="Secciones del dashboard">
+    <nav class="tab-nav nav-tabs" aria-label="Secciones del dashboard">
       <button
         v-for="tab in tabs"
         :key="tab.key"
         type="button"
-        :class="{ active: activeTab === tab.key }"
+        :class="['nav-tab', { active: activeTab === tab.key }]"
         @click="activeTab = tab.key"
       >
         <i :class="tab.icon" />
@@ -83,6 +83,11 @@ body {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
+.app-header {
+  background: linear-gradient(135deg, #1e40af 0%, #1565c0 100%);
+  box-shadow: 0 4px 12px rgba(21, 101, 192, 0.3);
+}
+
 #topbar > i {
   font-size: 1.4rem;
 }
@@ -94,9 +99,22 @@ body {
   letter-spacing: 0.03em;
 }
 
+.app-logo {
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.05em;
+  color: #fff;
+}
+
 #topbar .subtitle {
   font-size: 0.8rem;
   opacity: 0.8;
+}
+
+.app-subtitle {
+  font-size: 0.85rem;
+  opacity: 0.9;
+  letter-spacing: 0.02em;
 }
 
 .main-content {
@@ -116,6 +134,11 @@ body {
   z-index: 90;
 }
 
+.nav-tabs {
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+}
+
 .tab-nav button {
   background: none;
   border: none;
@@ -131,14 +154,32 @@ body {
   gap: 0.4rem;
 }
 
+.nav-tab {
+  color: rgba(255, 255, 255, 0.7);
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s ease;
+}
+
 .tab-nav button:hover {
   color: #1565c0;
+}
+
+.nav-tab:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .tab-nav button.active {
   color: #1565c0;
   border-bottom-color: #1565c0;
   font-weight: 600;
+}
+
+.nav-tab.active {
+  color: #fff;
+  border-bottom-color: #4ade80;
+  background: rgba(74, 222, 128, 0.1);
+  font-weight: 700;
 }
 
 .alert-count {
