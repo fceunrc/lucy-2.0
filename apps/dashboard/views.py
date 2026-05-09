@@ -43,7 +43,7 @@ class DashboardView(TemplateView):
 
 class PersonListAPIView(APIView):
     def get(self, request):
-        qs = Person.objects.prefetch_related("useraccount_set").order_by("nombre")
+        qs = Person.objects.prefetch_related("accounts").order_by("nombre")
 
         if q := request.query_params.get("search", "").strip():
             qs = qs.filter(Q(dni__icontains=q) | Q(nombre__icontains=q))

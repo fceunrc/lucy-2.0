@@ -6,11 +6,19 @@ Autor: Carlos Dagorret - MT³
 """
 
 import uuid
+from typing import Protocol
 
 from src.domain.enums import ServiceType
 from src.domain.person import Person
 from src.domain.user_account import UserAccount
 from src.services.base import BaseService
+
+
+class AccountIdConfig(Protocol):
+    """Protocol for account-id generation configuration."""
+
+    def generate_account_id(self, person: Person) -> str:
+        """Generate account_id for a person."""
 
 
 class TeamsService(BaseService):
@@ -20,6 +28,7 @@ class TeamsService(BaseService):
         self,
         graph_api_url: str,
         token: str,
+        config: AccountIdConfig,
         request_timeout: int = 5,
     ) -> None:
         """Initialize the Teams service client."""
@@ -32,6 +41,7 @@ class TeamsService(BaseService):
             graph_api_url,
         )
         self.token = self.require_config("TEAMS_TOKEN", token)
+        self.config = config
 
     def create_account(self, person: Person) -> UserAccount:
         """Create a Microsoft Teams account for a person."""
@@ -46,7 +56,7 @@ class TeamsService(BaseService):
                 id=str(uuid.uuid4()),
                 person_id=person.id,
                 service=ServiceType.TEAMS,
-                account_id=f"{person.dni}-{ServiceType.TEAMS.value}",
+                account_id=self.config.generate_account_id(person),
             )
 
         return self.call(action)

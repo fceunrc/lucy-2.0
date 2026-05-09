@@ -88,6 +88,7 @@ def _create_user_account(
     from django.db import IntegrityError, transaction
 
     from apps.persons.models import Person
+    from apps.dashboard.models import SystemConfig
     from apps.user_accounts.models import UserAccount
     from src.services.moodle import MoodleService
     from src.services.teams import TeamsService
@@ -98,14 +99,28 @@ def _create_user_account(
         raise CliError(f"Person no existe: {person_id}") from exc
 
     if service_type is ServiceType.TEAMS:
+        try:
+            system_config = SystemConfig.objects.get(
+                service=SystemConfig.SERVICE_TEAMS
+            )
+        except SystemConfig.DoesNotExist as exc:
+            raise CliError("Falta SystemConfig para service=teams") from exc
         service = TeamsService(
             graph_api_url=settings.TEAMS_GRAPH_API_URL,
             token=settings.TEAMS_TOKEN,
+            config=system_config,
         )
     elif service_type is ServiceType.MOODLE:
+        try:
+            system_config = SystemConfig.objects.get(
+                service=SystemConfig.SERVICE_MOODLE
+            )
+        except SystemConfig.DoesNotExist as exc:
+            raise CliError("Falta SystemConfig para service=moodle") from exc
         service = MoodleService(
             moodle_url=settings.MOODLE_URL,
             token=settings.MOODLE_TOKEN,
+            config=system_config,
         )
     else:
         raise CliError(f"Servicio no soportado: {service_type.value}")

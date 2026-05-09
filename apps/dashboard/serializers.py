@@ -44,7 +44,7 @@ class PersonDashboardSerializer(serializers.ModelSerializer):
     accounts = AccountSummarySerializer(
         many=True,
         read_only=True,
-        source="useraccount_set",
+        #source="accounts",
     )
 
     class Meta:
