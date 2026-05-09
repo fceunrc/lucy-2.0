@@ -330,6 +330,240 @@ gunicorn config.wsgi:application --bind 0.0.0.0:8000
 
 ---
 
+
+---
+File: docs/DASHBOARD_COMPLETE.md
+Description: Dashboard administrativo completo. Refactorización Vue CDN → Vite. Personas, métricas, health, auditoría, alertas.
+Date: Mayo 2026
+Autor: Carlos Dagorret - MT³
+---
+ 
+# LUCY 2.0 - ADMIN DASHBOARD (COMPLETE)
+ 
+## Visión General
+ 
+Dashboard administrativo con Vue 3 + Vite + PrimeVue 4.
+ 
+**Características:**
+- Tabla de personas (DataTable, filtros, paginación server-side)
+- Métricas en tiempo real
+- Health check de servicios
+- Auditoría completa
+- Alertas
+## Arquitectura
+ 
+### Frontend (Vite)
+ 
+```
+frontend/
+├── src/
+│   ├── main.js              # Setup Vue + PrimeVue
+│   ├── App.vue              # Tabs principal
+│   ├── api/dashboard.js     # Calls a Django API
+│   ├── utils/formatters.js  # Helpers
+│   └── components/
+│       ├── PersonasSection.vue    # DataTable con filtros
+│       ├── MetricasSection.vue    # 6 cards
+│       ├── HealthSection.vue      # Estado servicios
+│       ├── AuditoriaSection.vue   # Audit log
+│       └── AlertasSection.vue     # Alertas
+└── vite.config.js           # Proxy a Django
+```
+ 
+### Backend (Django)
+ 
+```
+apps/dashboard/
+├── views.py              # API endpoints
+├── serializers.py        # Serializadores
+├── urls.py
+├── templates/dashboard/
+│   └── index.html        # Solo punto de entrada
+└── management/commands/
+    └── populate_dashboard.py
+```
+ 
+## Endpoints Django
+ 
+| Endpoint | Método | Descripción |
+|---|---|---|
+| /dashboard/ | GET | Página principal |
+| /dashboard/api/persons | GET | Lista personas (filtrable, paginada) |
+| /dashboard/api/metrics | GET | Métricas agregadas |
+| /dashboard/api/health | GET | Estado de servicios |
+| /dashboard/api/audit | GET | Auditoría (paginada) |
+| /dashboard/api/alerts | GET | Lista de alertas |
+ 
+## Cómo Ejecutar
+ 
+### Development
+ 
+**Terminal 1: Django**
+```bash
+cd ~/work/lucy2
+source venv/bin/activate
+podman-compose up -d
+python manage.py runserver
+```
+ 
+**Terminal 2: Populate DB (una sola vez)**
+```bash
+cd ~/work/lucy2
+source venv/bin/activate
+python manage.py populate_dashboard
+```
+ 
+**Terminal 3: Vite Frontend**
+```bash
+cd ~/work/lucy2/frontend
+source ~/.nvm/nvm.sh
+npm install
+npm run dev
+```
+ 
+**Abrir:** http://localhost:5173
+ 
+### Production Build
+ 
+```bash
+cd ~/work/lucy2/frontend
+npm run build
+```
+ 
+Genera `dist/` con assets optimizados.
+ 
+## Componentes Vue
+ 
+### PersonasSection.vue
+ 
+DataTable de PrimeVue con:
+- Columnas: DNI, Nombre, Email, Tipo, Status, Fuente
+- Filtros: búsqueda DNI (en vivo), tipo (select), status (select), fuente (select)
+- Paginación lazy (server-side con Django)
+- Row expansion para mostrar cuentas Teams/Moodle
+- Loading state durante requests
+- Tags coloreados para tipo, status y servicios
+### MetricasSection.vue
+ 
+6 Cards mostrando:
+- Total de personas
+- Estudiantes (students)
+- Postgrado (postgraduates)
+- Cuentas Teams
+- Cuentas Moodle
+- Errores (últimas 24h)
+Refresh automático cada 60s.
+ 
+### HealthSection.vue
+ 
+Tabla de estado de servicios:
+- PostgreSQL
+- Redis
+- Teams API
+- Moodle API
+- SIAL API
+Colores: ✓ OK (verde), ✗ FAIL (rojo), ⚠ SLOW (amarillo).
+ 
+Refresh cada 10s.
+ 
+### AuditoriaSection.vue
+ 
+DataTable con audit logs:
+- Columnas: Hora, Usuario, Acción, DNI, Resultado
+- Filtros: fecha, acción
+- Paginación server-side
+- Búsqueda por DNI
+### AlertasSection.vue
+ 
+Lista de alertas:
+- Severidad: CRÍTICO (rojo), ADVERTENCIA (amarillo), INFO (azul)
+- Mensaje + timestamp
+- Refresh cada 30s
+- Contador de alertas en header
+## Stack Técnico
+ 
+| Componente | Versión |
+|---|---|
+| Vue | ^3 |
+| Vite | ^5 |
+| @vitejs/plugin-vue | ^5 |
+| PrimeVue | ^4 |
+| Axios | ^1 |
+| Django | 5.2 LTS |
+| PostgreSQL | 16 |
+| Redis | 7 |
+| Node.js | ≥18.18 |
+| npm | ≥8 |
+ 
+## Notas Técnicas
+ 
+**Proxy:** Vite redirige `/dashboard/api` a `http://localhost:8000/dashboard/api` internamente. No hardcodees :8000 en frontend.
+ 
+**CORS:** Ya habilitado en Django settings con `django-cors-headers`.
+ 
+**Theme:** PrimeVue Aura (default en v4). Importado vía `@primeuix/themes`.
+ 
+**Bundle Size:** ~787KB sin minify. Con gzip: ~183KB.
+ 
+**Entorno:** Node virtualizado con nvm. `source ~/.nvm/nvm.sh && nvm use 24`.
+ 
+## Troubleshooting
+ 
+| Problema | Solución |
+|---|---|
+| Cannot GET /dashboard/ | Verificar Django en http://localhost:8000 |
+| API calls retornan 404 | Revisar vite.config.js proxy y confirmar Django corriendo |
+| PrimeVue no carga | Revisar imports en main.js y package.json ≥primevue@4 |
+| Node incompatible | Usar `nvm use 24` (o versión ≥18.18) |
+| npm install falla | Usar `npm install --legacy-peer-deps` |
+| Build muy grande | Considerar dynamic imports para componentes pesados |
+ 
+## Próximos Pasos
+ 
+1. Integración real Teams/Moodle (cuando tengas tokens)
+2. Build y deploy para producción
+3. Servir desde Nginx o Django staticfiles
+4. Cache y optimizaciones de performance
+5. Tests e2e para dashboard
+## Deploy Production
+ 
+### Opción 1: Nginx
+ 
+```nginx
+location /dashboard {
+  root /path/to/lucy2/frontend/dist;
+}
+location /dashboard/api {
+  proxy_pass http://localhost:8000;
+}
+```
+ 
+### Opción 2: Django Staticfiles (futuro)
+ 
+```bash
+# Build frontend
+cd frontend && npm run build
+ 
+# Copiar a Django
+cp -r frontend/dist/* apps/dashboard/static/dashboard/
+ 
+# Collect
+python manage.py collectstatic
+ 
+# Servir desde Django
+DEBUG = False
+STATIC_ROOT = "staticfiles/"
+```
+ 
+## Referencias
+ 
+- Vue 3: https://vuejs.org
+- Vite: https://vitejs.dev
+- PrimeVue: https://primevue.org
+- Django REST: https://www.django-rest-framework.org
+
+---
+
 ## Licencia
 
 MIT License - Universidad Nacional de Río Cuarto
