@@ -50,7 +50,13 @@ async function loadPersons() {
       sourceFilter.value,
     );
 
-    persons.value = data.results || [];
+    persons.value = (data.results || []).map((person) => ({
+      ...person,
+      accounts: (person.accounts || []).map((account) => ({
+        ...account,
+        status: account.status?.toLowerCase().trim() || "active",
+      })),
+    }));
     total.value = data.count || 0;
     expandedRows.value = {};
   } catch (err) {
@@ -88,6 +94,42 @@ function onPage(event) {
   first.value = event.first;
   currentPage.value = event.page + 1;
   loadPersons();
+}
+
+function getCookie(name) {
+  const value = `; ${document.cookie}`;
+  const parts = value.split(`; ${name}=`);
+  if (parts.length === 2) return parts.pop().split(";").shift();
+  return "";
+}
+
+async function changeStatus(accountId, newStatus) {
+  // FEATURE: Account Status Change (Dashboard)
+  // TODO (Future): Show Toast success/error (PrimeVue)
+  // TODO (Future): Add button loading spinner while changing
+  // TODO (Future): Add confirmation modal before critical changes
+  // TODO (Future): Optimistic update (change UI antes de respuesta API)
+  try {
+    const response = await fetch(`/dashboard/api/accounts/${accountId}/status`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": getCookie("csrftoken"),
+      },
+      credentials: "same-origin",
+      body: JSON.stringify({ status: newStatus }),
+    });
+
+    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(data.error || "Error changing status");
+    }
+    // Future: showSuccessToast(`Status changed to ${newStatus}`);
+    await loadPersons();
+  } catch (err) {
+    error.value = err?.message || "Error changing status";
+    // Future: showErrorToast(error.value);
+  }
 }
 
 watch([typeFilter, statusFilter, sourceFilter], () => {
@@ -210,22 +252,34 @@ onMounted(loadPersons);
         </template>
       </Column>
 
-      <Column header="Cuentas" style="min-width: 14rem">
-        <template #body="{ data }">
-          <div v-if="data.accounts && data.accounts.length" class="account-summary">
-            <Tag
-              v-for="account in data.accounts"
-              :key="account.service"
-              :value="getServiceMeta(account.service).label"
-              :severity="getServiceMeta(account.service).severity"
-              :title="`${getServiceMeta(account.service).label}: ${formatStatus(account.status).label}`"
-            />
-          </div>
-          <span v-else class="muted">Sin cuentas</span>
-        </template>
-      </Column>
+        <Column header="Cuentas" style="min-width: 14rem">
+          <template #body="{ data }">
+            <div v-if="data.accounts && data.accounts.length" class="account-summary">
+              <Tag
+                v-for="account in data.accounts"
+                :key="account.service"
+                :value="getServiceMeta(account.service).label"
+                :severity="getServiceMeta(account.service).severity"
+                :title="`${getServiceMeta(account.service).label}: ${formatStatus(account.status).label}`"
+              />
+            </div>
+            <span v-else class="muted">Sin cuentas</span>
+          </template>
+        </Column>
 
       <template #expansion="{ data }">
+        <!-- FEATURE: Account Status Change (Dashboard)
+             Status: IMPLEMENTED - Botones funcionales en row expansion
+
+             Future enhancements:
+             - Toast notifications (PrimeVue Message) para feedback
+             - Loading state en botón durante cambio
+             - Confirmación dialog para cambios críticos (block, suspend, graduated)
+             - Refresh automático de tabla sin full reload
+
+             API: PATCH /dashboard/api/accounts/{id}/status
+                  Body: { "status": "blocked" }
+        -->
         <div class="detail-panel">
           <div class="detail-head">
             <div>
@@ -253,17 +307,51 @@ onMounted(loadPersons);
 
           <div class="accounts-title">Cuentas</div>
           <div v-if="data.accounts && data.accounts.length" class="accounts-grid">
-            <div v-for="account in data.accounts" :key="account.service" class="account-row">
-              <Tag
-                :severity="getServiceMeta(account.service).severity"
-                :value="getServiceMeta(account.service).label"
-              />
+            <div v-for="account in data.accounts" :key="account.id" class="account-row">
+              <span class="service-badge" :class="account.service">
+                {{ account.service.toUpperCase() }}
+              </span>
               <span class="mono">{{ account.account_id || '-' }}</span>
-              <Tag
-                :icon="formatStatus(account.status).icon"
-                :severity="formatStatus(account.status).severity"
-                :value="formatStatus(account.status).label"
-              />
+              <span class="status-badge" :class="account.status">
+                {{ account.status }}
+              </span>
+              <div class="account-actions">
+                <button
+                  v-if="account.service === 'teams' && account.status === 'active'"
+                  class="btn btn-danger"
+                  @click="changeStatus(account.id, 'blocked')"
+                >
+                  Block
+                </button>
+                <button
+                  v-if="account.service === 'teams' && account.status === 'blocked'"
+                  class="btn btn-success"
+                  @click="changeStatus(account.id, 'active')"
+                >
+                  Unblock
+                </button>
+                <button
+                  v-if="account.service === 'teams' && account.status === 'active'"
+                  class="btn btn-warning"
+                  @click="changeStatus(account.id, 'suspended')"
+                >
+                  Suspend
+                </button>
+                <button
+                  v-if="account.service === 'moodle' && account.status === 'active'"
+                  class="btn btn-warning"
+                  @click="changeStatus(account.id, 'inactive')"
+                >
+                  Deactivate
+                </button>
+                <button
+                  v-if="account.service === 'moodle' && account.status === 'inactive'"
+                  class="btn btn-success"
+                  @click="changeStatus(account.id, 'active')"
+                >
+                  Activate
+                </button>
+              </div>
             </div>
           </div>
           <div v-else class="muted">Sin cuentas registradas</div>
@@ -272,3 +360,95 @@ onMounted(loadPersons);
     </DataTable>
   </section>
 </template>
+
+<style scoped>
+.service-badge {
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-size: 12px;
+  color: #fff;
+}
+
+.service-badge.teams {
+  background: #0078d4;
+}
+
+.service-badge.moodle {
+  background: #f77600;
+}
+
+.service-badge.sial {
+  background: #4b5563;
+}
+
+.service-badge.evelia {
+  background: #059669;
+}
+
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-badge.active {
+  background: #28a745;
+  color: #fff;
+}
+
+.status-badge.blocked {
+  background: #dc3545;
+  color: #fff;
+}
+
+.status-badge.suspended {
+  background: #ffc107;
+  color: #111;
+}
+
+.status-badge.inactive {
+  background: #6c757d;
+  color: #fff;
+}
+
+.status-badge.graduated {
+  background: #0d6efd;
+  color: #fff;
+}
+
+.status-badge.abandoned {
+  background: #8b0000;
+  color: #fff;
+}
+
+.account-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 5px;
+}
+
+.btn {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.btn-danger {
+  background: #dc3545;
+  color: #fff;
+}
+
+.btn-success {
+  background: #28a745;
+  color: #fff;
+}
+
+.btn-warning {
+  background: #ffc107;
+  color: #111;
+}
+</style>

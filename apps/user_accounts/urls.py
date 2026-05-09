@@ -10,6 +10,11 @@ from django.urls import path
 from apps.user_accounts import views
 
 urlpatterns = [
+    path(
+        "admin/account/<uuid:account_id>/status/<str:new_status>/",
+        views.admin_change_account_status,
+        name="change-account-status",
+    ),
     path("", views.UserAccountListView.as_view(), name="user-account-list"),
     path(
         "<uuid:pk>/",
