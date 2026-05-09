@@ -52,10 +52,25 @@ async function loadPersons() {
 
     persons.value = (data.results || []).map((person) => ({
       ...person,
-      accounts: (person.accounts || []).map((account) => ({
-        ...account,
-        status: account.status?.toLowerCase().trim() || "active",
-      })),
+      accounts: (person.accounts || []).map((account) => {
+        // Mapear status español → inglés
+        const statusMap = {
+          activo: "active",
+          bloqueado: "blocked",
+          suspendido: "suspended",
+          inactivo: "inactive",
+          graduado: "graduated",
+          abandonado: "abandoned",
+        };
+
+        const normalizedStatus = account.status?.toLowerCase().trim();
+        const englishStatus = statusMap[normalizedStatus] || normalizedStatus || "active";
+
+        return {
+          ...account,
+          status: englishStatus,
+        };
+      }),
     }));
     total.value = data.count || 0;
     expandedRows.value = {};
@@ -308,48 +323,57 @@ onMounted(loadPersons);
           <div class="accounts-title">Cuentas</div>
           <div v-if="data.accounts && data.accounts.length" class="accounts-grid">
             <div v-for="account in data.accounts" :key="account.id" class="account-row">
+              <!-- Columna 1: Service Badge -->
               <span class="service-badge" :class="account.service">
                 {{ account.service.toUpperCase() }}
               </span>
+              <!-- Columna 2: Account ID -->
               <span class="mono">{{ account.account_id || '-' }}</span>
+              <!-- Columna 3: Status Badge -->
               <span class="status-badge" :class="account.status">
                 {{ account.status }}
               </span>
+              <!-- Columna 4: BOTONES INLINE -->
               <div class="account-actions">
                 <button
                   v-if="account.service === 'teams' && account.status === 'active'"
-                  class="btn btn-danger"
+                  class="action-btn btn-block"
                   @click="changeStatus(account.id, 'blocked')"
+                  title="Bloquear usuario en Teams"
                 >
-                  Block
-                </button>
-                <button
-                  v-if="account.service === 'teams' && account.status === 'blocked'"
-                  class="btn btn-success"
-                  @click="changeStatus(account.id, 'active')"
-                >
-                  Unblock
+                  🔒 Block
                 </button>
                 <button
                   v-if="account.service === 'teams' && account.status === 'active'"
-                  class="btn btn-warning"
+                  class="action-btn btn-suspend"
                   @click="changeStatus(account.id, 'suspended')"
+                  title="Suspender usuario en Teams"
                 >
-                  Suspend
+                  ⏸️ Suspend
+                </button>
+                <button
+                  v-if="account.service === 'teams' && (account.status === 'blocked' || account.status === 'suspended')"
+                  class="action-btn btn-unblock"
+                  @click="changeStatus(account.id, 'active')"
+                  title="Desbloquear usuario en Teams"
+                >
+                  🔓 Unblock
                 </button>
                 <button
                   v-if="account.service === 'moodle' && account.status === 'active'"
-                  class="btn btn-warning"
+                  class="action-btn btn-deactivate"
                   @click="changeStatus(account.id, 'inactive')"
+                  title="Desactivar usuario en Moodle"
                 >
-                  Deactivate
+                  ❌ Deactivate
                 </button>
                 <button
                   v-if="account.service === 'moodle' && account.status === 'inactive'"
-                  class="btn btn-success"
+                  class="action-btn btn-activate"
                   @click="changeStatus(account.id, 'active')"
+                  title="Activar usuario en Moodle"
                 >
-                  Activate
+                  ✅ Activate
                 </button>
               </div>
             </div>
@@ -423,32 +447,83 @@ onMounted(loadPersons);
   color: #fff;
 }
 
+.account-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+  padding: 10px;
+  background: #fff;
+  border-radius: 4px;
+  border: 1px solid #e0e0e0;
+}
+
 .account-actions {
   margin-left: auto;
   display: flex;
-  gap: 5px;
+  gap: 8px;
+  align-items: center;
 }
 
-.btn {
-  padding: 5px 10px;
+.action-btn {
+  padding: 6px 12px;
   border: none;
   border-radius: 3px;
   cursor: pointer;
   font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+  transition: all 0.2s;
 }
 
-.btn-danger {
+.action-btn:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-block {
   background: #dc3545;
-  color: #fff;
+  color: white;
 }
 
-.btn-success {
+.btn-block:hover {
+  background: #c82333;
+}
+
+.btn-unblock {
   background: #28a745;
-  color: #fff;
+  color: white;
 }
 
-.btn-warning {
+.btn-unblock:hover {
+  background: #218838;
+}
+
+.btn-suspend {
   background: #ffc107;
-  color: #111;
+  color: black;
+}
+
+.btn-suspend:hover {
+  background: #e0a800;
+}
+
+.btn-deactivate {
+  background: #ffc107;
+  color: black;
+}
+
+.btn-deactivate:hover {
+  background: #e0a800;
+}
+
+.btn-activate {
+  background: #28a745;
+  color: white;
+}
+
+.btn-activate:hover {
+  background: #218838;
 }
 </style>
