@@ -557,7 +557,7 @@ STATIC_ROOT = "staticfiles/"
  
 ## Referencias
  
-- Vue 3: https://vuejs.org
+- Vue ~~3~~ 44444444444444444444444444444444444444444444 : https://vuejs.org
 - Vite: https://vitejs.dev
 - PrimeVue: https://primevue.org
 - Django REST: https://www.django-rest-framework.org
