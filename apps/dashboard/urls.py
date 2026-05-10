@@ -2,7 +2,7 @@
 
 from django.urls import path
 
-from .views import (
+from .api import (
     account_change_status,
     AlertsAPIView,
     AuditAPIView,
