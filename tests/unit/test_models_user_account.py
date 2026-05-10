@@ -49,8 +49,12 @@ class TestUserAccountModel:
         assert {"teams", "moodle", "sial", "evelia"}.issubset(valid_services)
 
     def test_status_choices(self):
-        valid_statuses = {choice[0] for choice in UserAccount._meta.get_field("status").choices}
-        assert {"active", "suspended", "deleted", "pending"}.issubset(valid_statuses)
+        account = UserAccount(
+            service=ServiceType.TEAMS.value,
+            status="active",
+        )
+        valid_statuses = {choice[0] for choice in account.get_status_choices()}
+        assert valid_statuses == {"active", "blocked", "suspended"}
 
     def test_related_name_accounts(self, test_person):
         account = UserAccount.objects.create(

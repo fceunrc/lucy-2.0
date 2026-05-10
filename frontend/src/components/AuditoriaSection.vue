@@ -1,23 +1,108 @@
+<template>
+  <div class="space-y-4">
+    <div class="flex items-center justify-between">
+      <h2 class="text-2xl font-bold text-gray-900">Auditoria</h2>
+      <span class="text-gray-600">{{ total }} registros</span>
+    </div>
+
+    <div class="card">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <input
+          v-model="search"
+          type="text"
+          placeholder="Buscar DNI"
+          class="input-base"
+          @keyup.enter="onFilter"
+        />
+        <input
+          v-model="dateFrom"
+          type="date"
+          class="input-base"
+          @change="onFilter"
+        />
+        <input
+          v-model="dateTo"
+          type="date"
+          class="input-base"
+          @change="onFilter"
+        />
+      </div>
+      <div class="flex gap-2 mt-4">
+        <button @click="onFilter" class="btn-primary">Filtrar</button>
+        <button
+          @click="clearFilters"
+          class="px-4 py-2 bg-gray-300 text-gray-800 rounded-lg font-semibold hover:bg-gray-400 transition-all"
+        >
+          Limpiar
+        </button>
+      </div>
+    </div>
+
+    <div class="card overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="table-header bg-gray-100">
+          <tr>
+            <th class="px-6 py-3 text-left font-semibold text-gray-700">Hora</th>
+            <th class="px-6 py-3 text-left font-semibold text-gray-700">DNI</th>
+            <th class="px-6 py-3 text-left font-semibold text-gray-700">Accion</th>
+            <th class="px-6 py-3 text-left font-semibold text-gray-700">Resultado</th>
+            <th class="px-6 py-3 text-left font-semibold text-gray-700">Error</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          <tr v-for="log in logs" :key="log.id" class="table-row hover:bg-gray-50">
+            <td class="px-6 py-4 text-gray-900 font-mono text-xs">{{ formatDate(log.timestamp) }}</td>
+            <td class="px-6 py-4 text-gray-900 font-mono">{{ log.person?.dni || '-' }}</td>
+            <td class="px-6 py-4 text-gray-900">{{ log.action }}</td>
+            <td class="px-6 py-4">
+              <span :class="['badge', log.status === 'success' ? 'badge-success' : 'badge-danger']">
+                {{ log.status === 'success' ? 'Correcto' : 'Error' }}
+              </span>
+            </td>
+            <td class="px-6 py-4 text-red-600 text-xs">{{ log.error_message || '-' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="flex items-center justify-between">
+      <div class="text-gray-600 text-sm">
+        {{ (currentPage - 1) * pageSize + 1 }} - {{ Math.min(currentPage * pageSize, total) }} de {{ total }}
+      </div>
+      <div class="flex gap-2">
+        <button
+          v-if="currentPage > 1"
+          @click="currentPage -= 1; loadLogs()"
+          class="px-3 py-2 bg-gray-300 rounded hover:bg-gray-400 transition"
+        >
+          Anterior
+        </button>
+        <button
+          v-if="currentPage * pageSize < total"
+          @click="currentPage += 1; loadLogs()"
+          class="px-3 py-2 bg-gray-300 rounded hover:bg-gray-400 transition"
+        >
+          Siguiente
+        </button>
+      </div>
+    </div>
+  </div>
+</template>
+
 <script setup>
 import { onMounted, ref } from 'vue';
 import { getAudit } from '../api/dashboard';
-import { PAGE_SIZE, formatDate, formatStatus } from '../utils/formatters';
+import { PAGE_SIZE, formatDate } from '../utils/formatters';
 
 const logs = ref([]);
 const total = ref(0);
-const first = ref(0);
 const currentPage = ref(1);
-const loading = ref(false);
-
+const pageSize = PAGE_SIZE;
 const search = ref('');
 const dateFrom = ref('');
 const dateTo = ref('');
 
-const pageSize = PAGE_SIZE;
-
-async function loadAudit() {
-  loading.value = true;
-
+async function loadLogs() {
   try {
     const data = await getAudit(
       currentPage.value,
@@ -25,25 +110,17 @@ async function loadAudit() {
       dateFrom.value,
       dateTo.value,
     );
-
     logs.value = data.results || [];
     total.value = data.count || 0;
   } catch {
     logs.value = [];
     total.value = 0;
-  } finally {
-    loading.value = false;
   }
 }
 
-function resetPage() {
-  currentPage.value = 1;
-  first.value = 0;
-}
-
 function onFilter() {
-  resetPage();
-  loadAudit();
+  currentPage.value = 1;
+  loadLogs();
 }
 
 function clearFilters() {
@@ -53,89 +130,5 @@ function clearFilters() {
   onFilter();
 }
 
-function onPage(event) {
-  first.value = event.first;
-  currentPage.value = event.page + 1;
-  loadAudit();
-}
-
-onMounted(loadAudit);
+onMounted(loadLogs);
 </script>
-
-<template>
-  <section>
-    <div class="section-header">
-      <h2><i class="pi pi-list" /> Auditoria</h2>
-      <span class="muted">{{ total }} registros</span>
-    </div>
-
-    <div class="filter-bar">
-      <span class="p-input-icon-left filter-search short">
-        <i class="pi pi-search" />
-        <InputText v-model="search" placeholder="Buscar DNI" @keyup.enter="onFilter" />
-      </span>
-
-      <input v-model="dateFrom" type="date" class="date-input" title="Desde" />
-      <input v-model="dateTo" type="date" class="date-input" title="Hasta" />
-
-      <Button icon="pi pi-search" label="Filtrar" @click="onFilter" />
-      <Button icon="pi pi-times" label="Limpiar" severity="secondary" outlined @click="clearFilters" />
-    </div>
-
-    <DataTable
-      :value="logs"
-      :loading="loading"
-      :lazy="true"
-      :paginator="true"
-      :rows="pageSize"
-      :first="first"
-      :total-records="total"
-      data-key="id"
-      striped-rows
-      paginator-template="FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink"
-      current-page-report-template="{first} - {last} de {totalRecords}"
-      @page="onPage"
-    >
-      <template #empty>
-        <div class="empty-state">
-          <i class="pi pi-inbox" />
-          <span>Sin registros</span>
-        </div>
-      </template>
-
-      <Column field="timestamp" header="Hora" style="min-width: 12rem">
-        <template #body="{ data }">
-          <span class="nowrap muted">{{ formatDate(data.timestamp) }}</span>
-        </template>
-      </Column>
-
-      <Column header="DNI" style="min-width: 7rem">
-        <template #body="{ data }">
-          {{ data.person?.dni || '-' }}
-        </template>
-      </Column>
-
-      <Column field="action" header="Accion" style="min-width: 16rem">
-        <template #body="{ data }">
-          <span class="mono">{{ data.action }}</span>
-        </template>
-      </Column>
-
-      <Column field="status" header="Resultado" style="min-width: 10rem">
-        <template #body="{ data }">
-          <Tag
-            :icon="formatStatus(data.status).icon"
-            :severity="formatStatus(data.status).severity"
-            :value="formatStatus(data.status).label"
-          />
-        </template>
-      </Column>
-
-      <Column field="error_message" header="Error" style="min-width: 16rem">
-        <template #body="{ data }">
-          <span class="error-cell">{{ data.error_message || '' }}</span>
-        </template>
-      </Column>
-    </DataTable>
-  </section>
-</template>

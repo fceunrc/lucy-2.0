@@ -10,6 +10,7 @@ from typing import Protocol
 from celery import shared_task
 from django.conf import settings
 
+from apps.dashboard.models import SystemConfig
 from apps.persons.models import Person
 from apps.user_accounts.models import UserAccount
 from src.domain.enums import ServiceType, UserAccountStatus
@@ -55,9 +56,11 @@ def _persist_account(
 @shared_task(name="apps.tasks.actions.create_user_teams")
 def create_user_teams(person_id: str) -> dict[str, str]:
     """Create and persist a Microsoft Teams account for a person."""
+    config = SystemConfig.objects.get(service=SystemConfig.SERVICE_TEAMS)
     service = TeamsService(
         graph_api_url=settings.TEAMS_GRAPH_API_URL,
         token=settings.TEAMS_TOKEN,
+        config=config,
     )
     return _persist_account(person_id, ServiceType.TEAMS, service)
 
@@ -65,9 +68,11 @@ def create_user_teams(person_id: str) -> dict[str, str]:
 @shared_task(name="apps.tasks.actions.create_user_moodle")
 def create_user_moodle(person_id: str) -> dict[str, str]:
     """Create and persist a Moodle account for a person."""
+    config = SystemConfig.objects.get(service=SystemConfig.SERVICE_MOODLE)
     service = MoodleService(
         moodle_url=settings.MOODLE_URL,
         token=settings.MOODLE_TOKEN,
+        config=config,
     )
     return _persist_account(person_id, ServiceType.MOODLE, service)
 

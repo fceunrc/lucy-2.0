@@ -39,6 +39,7 @@ class ServiceType(StrEnum):
 
     TEAMS = "teams"
     MOODLE = "moodle"
+    SIAL = "sial"
     EVELIA = "evelia"
 
 
@@ -100,7 +101,11 @@ class UserAccountStatus(StrEnum):
     """Lifecycle states for an external service account."""
 
     ACTIVE = "active"
+    BLOCKED = "blocked"
     SUSPENDED = "suspended"
+    INACTIVE = "inactive"
+    GRADUATED = "graduated"
+    ABANDONED = "abandoned"
     DELETED = "deleted"
     PENDING = "pending"
 
@@ -111,6 +116,12 @@ class UserAccountStatus(StrEnum):
     def is_success(self) -> bool:
         """Return whether this user-account state is usable."""
         return self is UserAccountStatus.ACTIVE
+
+
+SERVICE_CHOICES = [(service.value, service.name) for service in ServiceType]
+USER_ACCOUNT_STATUS_CHOICES = [
+    (status.value, status.name) for status in UserAccountStatus
+]
 
 
 class CircuitState(StrEnum):
@@ -154,12 +165,14 @@ class AuditActionType(StrEnum):
     RUN_SAGA = "run_saga"
     COMPENSATE_SAGA = "compensate_saga"
     HEALTH_CHECK = "health_check"
+    ACCOUNT_STATUS_CHANGE = "account.status_change"
 
 
 class AuditStatus(StrEnum):
     """Outcome states for audit events."""
 
     SUCCESS = "success"
+    ERROR = "error"
     FAILED = "failed"
     WARNING = "warning"
     INFO = "info"

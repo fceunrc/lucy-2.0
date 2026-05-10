@@ -35,7 +35,7 @@ class TestDashboardSerializers:
             status=UserAccountStatus.ACTIVE.value,
         )
         data = AccountSummarySerializer(account).data
-        assert set(data.keys()) == {"service", "account_id", "status"}
+        assert set(data.keys()) == {"id", "service", "account_id", "status"}
 
     def test_health_serializer(self):
         payload = {"services": [{"name": "PostgreSQL", "status": "ok", "details": "Connected"}]}

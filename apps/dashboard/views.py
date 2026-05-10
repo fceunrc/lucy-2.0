@@ -1,13 +1,41 @@
 """
-Dashboard Views — LUCY 2.0 Identity Orchestration System.
+Django Dashboard Views - LUCY 2.0
 
-Este modulo expone endpoints REST para el dashboard Vue:
-- PersonListAPIView: lista personas con paginacion y filtros.
-- MetricsAPIView: metricas (totales, por tipo, errores recientes).
-- HealthAPIView: estado de servicios (PostgreSQL, Redis, Teams, Moodle, SIAL).
-- AuditAPIView: log de auditoria con filtros por texto y fechas.
-- AlertsAPIView: alertas de circuit breakers y errores recientes.
-- account_change_status: cambio de estado de cuentas por servicio.
+API Endpoints:
+
+1. GET /dashboard/api/persons
+   - Lista personas con cuentas anidadas
+   - Paginacion: 20 por pagina
+   - Filtros: search (DNI/nombre), type, status, source
+   - Response: { count, next, previous, results: [...] }
+
+2. GET /dashboard/api/metrics
+   - Metricas en tiempo real
+   - Total personas por tipo
+   - Cuentas activas por servicio
+   - Errores en ultimas 24h
+   - Response: { total_personas, by_type, accounts, errors_24h }
+
+3. GET /dashboard/api/health
+   - Estado de servicios internos
+   - PostgreSQL, Redis, Teams API, Moodle API, SIAL API
+   - Response: { services: [...] }
+
+4. GET /dashboard/api/audit
+   - Log de auditoria con paginacion
+   - Filtros: search (DNI), date_from, date_to
+   - Response: { count, next, previous, results: [...] }
+
+5. GET /dashboard/api/alerts
+   - Alertas criticas
+   - Circuit breakers, errores, eventos
+   - Response: { alerts: [...] }
+
+6. PATCH /dashboard/api/accounts/{account_id}/status
+   - Cambia estado de cuenta
+   - Audita automaticamente
+   - Request: { "status": "blocked|inactive|suspended|..." }
+   - Response: { id, service, status, message }
 """
 
 import json
@@ -57,8 +85,26 @@ class DashboardView(TemplateView):
 
     def _vite_assets(self):
         """Resolve built Vite assets from manifest for Django template."""
-        manifest_path = Path(settings.BASE_DIR) / "frontend" / "dist" / ".vite" / "manifest.json"
-        if not manifest_path.exists():
+        primary_manifest = (
+            Path(settings.BASE_DIR)
+            / "apps"
+            / "dashboard"
+            / "static"
+            / "dashboard"
+            / ".vite"
+            / "manifest.json"
+        )
+        fallback_manifest = (
+            Path(settings.BASE_DIR) / "frontend" / "dist" / ".vite" / "manifest.json"
+        )
+
+        if primary_manifest.exists():
+            manifest_path = primary_manifest
+            static_prefix = "dashboard/"
+        elif fallback_manifest.exists():
+            manifest_path = fallback_manifest
+            static_prefix = ""
+        else:
             return {"vite_entry_js": "", "vite_entry_css": []}
 
         try:
@@ -70,8 +116,10 @@ class DashboardView(TemplateView):
         js_file = entry.get("file", "")
         css_files = entry.get("css", [])
         return {
-            "vite_entry_js": f"{settings.STATIC_URL}{js_file}" if js_file else "",
-            "vite_entry_css": [f"{settings.STATIC_URL}{css}" for css in css_files],
+            "vite_entry_js": f"{settings.STATIC_URL}{static_prefix}{js_file}" if js_file else "",
+            "vite_entry_css": [
+                f"{settings.STATIC_URL}{static_prefix}{css}" for css in css_files
+            ],
         }
 
 

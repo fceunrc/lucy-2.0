@@ -2,6 +2,7 @@
 
 import uuid
 
+from django.conf import settings
 from django.db import models
 
 from apps.persons.models import Person
@@ -23,9 +24,16 @@ class AuditLog(models.Model):
         max_length=32,
         choices=[(status.value, status.name) for status in AuditStatus],
     )
+    details = models.JSONField(default=dict, blank=True)
     extra_data = models.JSONField(default=dict, blank=True)
     error_type = models.CharField(max_length=255, null=True, blank=True)
     error_message = models.TextField(null=True, blank=True)
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
