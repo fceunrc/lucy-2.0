@@ -1,3 +1,4 @@
+<!-- By Carlos Dagorret (c) - 2026 -->
 <script setup>
 import { formatDate } from '../../utils/formatters';
 

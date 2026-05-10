@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """Management command: populate the dashboard with 100 test persons."""
 
 from django.core.management.base import BaseCommand

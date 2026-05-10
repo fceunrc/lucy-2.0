@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """Shared in-memory storage, fake data generators, and seed helpers."""
 
 import random

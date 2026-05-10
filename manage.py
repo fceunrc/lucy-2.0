@@ -1,4 +1,5 @@
 #!/usr/bin/env python
+# By Carlos Dagorret (c) - 2026
 """
 File: manage.py
 Description: Django management script.

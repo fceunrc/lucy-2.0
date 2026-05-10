@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 from datetime import timedelta
 
 from django.db.models import Count

@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: apps/persons/views.py
 Description: DRF views para CRUD de personas.

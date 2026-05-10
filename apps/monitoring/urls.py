@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """Monitoring API routes."""
 
 from django.urls import path

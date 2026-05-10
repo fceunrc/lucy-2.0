@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """URL patterns for the dashboard app."""
 
 from django.urls import path

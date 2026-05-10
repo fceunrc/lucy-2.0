@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: src/services/moodle.py
 Description: MoodleService para cuentas Moodle.

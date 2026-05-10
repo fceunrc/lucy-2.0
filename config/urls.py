@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: config/urls.py
 Description: Django URL routing del proyecto.

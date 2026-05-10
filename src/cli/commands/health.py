@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: src/cli/commands/health.py
 Description: CLI health check para PostgreSQL, Redis y Celery.

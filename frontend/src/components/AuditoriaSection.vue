@@ -1,3 +1,4 @@
+<!-- By Carlos Dagorret (c) - 2026 -->
 <template>
   <div class="space-y-4">
     <div class="flex items-center justify-between">

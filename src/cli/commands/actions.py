@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: src/cli/commands/actions.py
 Description: CLI para crear cuentas Teams y Moodle.

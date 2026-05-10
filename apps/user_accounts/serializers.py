@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: apps/user_accounts/serializers.py
 Description: DRF serializer para UserAccount.

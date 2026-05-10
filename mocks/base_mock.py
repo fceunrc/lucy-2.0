@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """Base HTTP response simulation classes for mock services."""
 
 import json

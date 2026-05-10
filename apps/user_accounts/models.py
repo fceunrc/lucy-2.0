@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: apps/user_accounts/models.py
 Description: Django ORM model UserAccount.

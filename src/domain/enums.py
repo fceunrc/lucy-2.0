@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: src/domain/enums.py
 Description: Enums centralizados del dominio.

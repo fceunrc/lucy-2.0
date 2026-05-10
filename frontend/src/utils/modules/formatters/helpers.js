@@ -1,3 +1,4 @@
+// By Carlos Dagorret (c) - 2026
 export function findByValue(items, value) {
   return items.find((item) => item.value === value);
 }

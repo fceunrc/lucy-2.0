@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: apps/persons/admin.py
 Description: Django admin para Person.

@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """Configuration adapter for framework-independent code."""
 
 import os

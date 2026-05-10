@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """Simulates SIAL (UTI) REST API for aspirante management."""
 
 from datetime import datetime, timezone

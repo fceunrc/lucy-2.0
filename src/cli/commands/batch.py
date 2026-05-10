@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: src/cli/commands/batch.py
 Description: CLI para procesar CSV de aspirantes.

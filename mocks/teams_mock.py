@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """Simulates Microsoft Graph API for user management and license assignment."""
 
 import uuid

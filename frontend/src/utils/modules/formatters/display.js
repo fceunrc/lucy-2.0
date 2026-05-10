@@ -1,3 +1,4 @@
+// By Carlos Dagorret (c) - 2026
 import { PERSON_TYPES, SERVICES, SOURCES, STATUSES } from './constants';
 import { findByValue } from './helpers';
 

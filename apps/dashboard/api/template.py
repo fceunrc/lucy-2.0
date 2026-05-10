@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 import json
 from pathlib import Path
 

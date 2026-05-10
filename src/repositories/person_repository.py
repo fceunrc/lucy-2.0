@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: src/repositories/person_repository.py
 Description: Contrato e implementación in-memory de personas.

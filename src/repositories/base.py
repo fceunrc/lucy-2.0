@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: src/repositories/base.py
 Description: Protocolo base para repositorios.

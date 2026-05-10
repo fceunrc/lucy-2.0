@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: src/tests/unit/test_cli.py
 Description: Tests unitarios para comandos CLI.

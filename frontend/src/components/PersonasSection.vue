@@ -1,3 +1,4 @@
+<!-- By Carlos Dagorret (c) - 2026 -->
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue';
 import { getPersons } from '../api/dashboard';

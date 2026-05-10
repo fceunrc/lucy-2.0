@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 from django.core.exceptions import ValidationError
 from rest_framework import status as http_status
 from rest_framework.decorators import api_view

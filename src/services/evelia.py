@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: src/services/evelia.py
 Description: EveliaService para cuentas manuales.

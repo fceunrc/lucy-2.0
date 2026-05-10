@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: src/domain/exceptions.py
 Description: Excepciones de dominio de LUCY.

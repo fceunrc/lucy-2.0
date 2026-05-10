@@ -1,3 +1,4 @@
+// By Carlos Dagorret (c) - 2026
 /**
  * LUCY 2.0 - Vue 3 + Tailwind CSS Frontend
  *

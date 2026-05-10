@@ -1,3 +1,4 @@
+// By Carlos Dagorret (c) - 2026
 import axios from 'axios';
 import { PAGE_SIZE } from '../utils/formatters';
 

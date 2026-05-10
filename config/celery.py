@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: config/celery.py
 Description: Celery app configuration.

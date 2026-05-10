@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """Backward-compatible exports for dashboard views."""
 
 from .api import (

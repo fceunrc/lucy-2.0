@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 from django.db.models import Q
 from rest_framework.views import APIView
 

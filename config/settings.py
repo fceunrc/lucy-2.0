@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: config/settings.py
 Description: Django settings del proyecto.

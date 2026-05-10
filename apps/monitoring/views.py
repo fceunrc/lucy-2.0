@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """Monitoring API views."""
 
 from django.utils import timezone

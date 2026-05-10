@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: src/domain/user_account.py
 Description: Modelo de dominio UserAccount.

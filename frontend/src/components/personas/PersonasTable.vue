@@ -1,3 +1,4 @@
+<!-- By Carlos Dagorret (c) - 2026 -->
 <script setup>
 import { formatPersonType, formatStatus } from '../../utils/formatters';
 import PersonasExpanded from './PersonasExpanded.vue';

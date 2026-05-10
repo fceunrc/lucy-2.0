@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: apps/tasks/actions.py
 Description: Celery tasks para provisioning externo.

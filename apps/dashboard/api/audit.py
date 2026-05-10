@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 from rest_framework.views import APIView
 
 from apps.audit.models import AuditLog

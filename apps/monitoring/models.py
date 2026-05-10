@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """Monitoring models for service metrics and circuit breakers."""
 
 import uuid

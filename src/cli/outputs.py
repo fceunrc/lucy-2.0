@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: src/cli/outputs.py
 Description: Helpers de tablas para outputs CLI.

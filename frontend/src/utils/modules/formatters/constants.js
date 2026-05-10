@@ -1,3 +1,4 @@
+// By Carlos Dagorret (c) - 2026
 export const PAGE_SIZE = 20;
 
 export const PERSON_TYPES = [

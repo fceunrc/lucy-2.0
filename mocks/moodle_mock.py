@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """Simulates Moodle REST API (wsfunction-based endpoints)."""
 
 import uuid

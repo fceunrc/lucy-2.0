@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: src/services/teams.py
 Description: TeamsService para cuentas Microsoft Teams.

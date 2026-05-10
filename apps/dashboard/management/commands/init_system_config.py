@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """Initialize default SystemConfig rows for Teams and Moodle."""
 
 from django.core.management.base import BaseCommand

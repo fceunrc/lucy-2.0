@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """Serializers for monitoring API resources."""
 
 from rest_framework import serializers

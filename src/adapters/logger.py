@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """Logging adapter for Lucy modules."""
 
 import logging

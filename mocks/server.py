@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """FastAPI mock server exposing Teams, Moodle and SIAL on localhost:8001."""
 
 from contextlib import asynccontextmanager

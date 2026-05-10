@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: src/cli/main.py
 Description: CLI entry point con grupos Click.

@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """Django admin configuration for audit logs."""
 
 from django.contrib import admin

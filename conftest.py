@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: conftest.py
 Description: Pytest configuration para Django.

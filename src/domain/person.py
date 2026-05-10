@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: src/domain/person.py
 Description: Modelos de dominio para personas.

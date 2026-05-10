@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 import time
 
 from django.conf import settings

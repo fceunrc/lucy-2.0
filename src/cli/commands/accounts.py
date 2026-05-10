@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: src/cli/commands/accounts.py
 Description: CLI para listar cuentas externas.

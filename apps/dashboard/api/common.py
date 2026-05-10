@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 from rest_framework.pagination import PageNumberPagination
 
 

@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 from __future__ import annotations
 
 from unittest.mock import Mock

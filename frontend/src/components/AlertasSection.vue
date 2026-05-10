@@ -1,3 +1,4 @@
+<!-- By Carlos Dagorret (c) - 2026 -->
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue';
 import { getAlerts } from '../api/dashboard';

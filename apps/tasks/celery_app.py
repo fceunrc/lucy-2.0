@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: apps/tasks/celery_app.py
 Description: Import de compatibilidad para Celery.

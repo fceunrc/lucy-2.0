@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """Admin for dashboard configuration models."""
 
 from __future__ import annotations

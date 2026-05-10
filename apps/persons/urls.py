@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: apps/persons/urls.py
 Description: URLs para persons API.

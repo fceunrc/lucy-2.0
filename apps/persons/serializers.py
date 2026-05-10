@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: apps/persons/serializers.py
 Description: DRF serializer para Person.

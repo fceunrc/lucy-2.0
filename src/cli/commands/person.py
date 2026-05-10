@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: src/cli/commands/person.py
 Description: CLI para crear personas desde consola.

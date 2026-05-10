@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: apps/persons/models.py
 Description: Django ORM model Person y conversión a dominio.

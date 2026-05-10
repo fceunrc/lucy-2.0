@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """Dashboard models."""
 
 from __future__ import annotations

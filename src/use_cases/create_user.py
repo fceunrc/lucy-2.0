@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: src/use_cases/create_user.py
 Description: Use case genérico para crear cuentas.

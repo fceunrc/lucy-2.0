@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 import pytest
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import IntegrityError

@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 Dashboard Serializers — Data transformation for frontend.
 

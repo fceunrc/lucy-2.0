@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: src/domain/saga.py
 Description: Entidades de dominio para SAGA pattern.

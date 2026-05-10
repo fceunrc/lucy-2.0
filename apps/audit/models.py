@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """Audit models for Lucy 2.0."""
 
 import uuid

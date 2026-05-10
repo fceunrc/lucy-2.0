@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """Dashboard fixture generator — 100 deterministic persons + accounts + audit logs."""
 
 from datetime import timedelta

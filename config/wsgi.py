@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: config/wsgi.py
 Description: WSGI entry point para producción.

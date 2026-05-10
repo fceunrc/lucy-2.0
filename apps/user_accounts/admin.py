@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: apps/user_accounts/admin.py
 Description: Django admin para UserAccount.

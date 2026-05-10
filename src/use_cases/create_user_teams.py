@@ -1,3 +1,4 @@
+# By Carlos Dagorret (c) - 2026
 """
 File: src/use_cases/create_user_teams.py
 Description: Use case para crear usuario en Teams.
