@@ -14,7 +14,7 @@ requests==2.31.0
 fastapi==0.115.5
 uvicorn[standard]==0.32.1
 click==8.1.7
-pytest==7.4.3
+pytest==9.0.3
 pytest-django==4.7.0
 factory-boy==3.3.0
 black==23.12.0
